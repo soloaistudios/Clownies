@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0610">
+<title>The Wrong Tea Party</title>
+<style>
+:root{--bg-0:#0b0610;--bg-1:#150c1c;--text:#f4ebf8;--muted:#a08fae;--red:#ff4d6d;--red-deep:#c9184a;--violet:#b06bff;--gold:#ffcf5c;--teal:#4ee0c8;--pill:999px;--ease:cubic-bezier(.2,.8,.3,1)}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg-0);color:var(--text);overflow:hidden;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+
+/* GATE */
+.gate{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px;background:radial-gradient(90% 60% at 50% 0%,rgba(176,107,255,.22),transparent 60%),radial-gradient(80% 55% at 50% 110%,rgba(255,77,109,.18),transparent 60%),var(--bg-1);overflow:hidden}
+.gate::before{content:"";position:absolute;inset:0;background-image:linear-gradient(45deg,rgba(255,255,255,.025) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.025) 75%),linear-gradient(45deg,rgba(255,255,255,.025) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.025) 75%);background-size:64px 64px;background-position:0 0,32px 32px;pointer-events:none}
+.gate-card{position:relative;width:min(440px,100%);padding:30px 26px 26px;border-radius:24px;background:rgba(22,13,30,.85);backdrop-filter:blur(24px) saturate(165%);-webkit-backdrop-filter:blur(24px) saturate(165%);border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 80px -30px rgba(0,0,0,1),inset 0 1px 0 rgba(255,255,255,.06);animation:gateIn .6s var(--ease) both}
+@keyframes gateIn{from{opacity:0;transform:translateY(20px) scale(.96)}to{opacity:1;transform:none}}
+.gate-stage{display:none}.gate-stage.active{display:block;animation:stageIn .35s var(--ease)}
+@keyframes stageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.gate-emblem{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 18px;border-radius:50%;font-size:28px;background:linear-gradient(135deg,rgba(255,77,109,.18),rgba(176,107,255,.18));border:1px solid rgba(255,255,255,.15);box-shadow:0 0 0 6px rgba(176,107,255,.05),0 14px 30px -12px rgba(255,77,109,.7)}
+.gate-title{margin:0 0 6px;font-family:Georgia,serif;font-size:24px;font-weight:700;text-align:center;letter-spacing:.2px}
+.gate-sub{margin:0 0 20px;text-align:center;font-size:13px;line-height:1.5;color:var(--muted)}
+.gate-riddle{padding:14px 16px;margin:0 0 16px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);font-family:Georgia,serif;font-style:italic;font-size:14px;line-height:1.5;color:#eadff0;text-align:center}
+.gate-reversed{padding:16px;margin:0 0 16px;border-radius:14px;background:rgba(255,207,92,.06);border:1px solid rgba(255,207,92,.22);font-family:"Courier New",monospace;font-size:18px;font-weight:700;text-align:center;color:var(--gold);letter-spacing:.08em;text-shadow:0 0 14px rgba(255,207,92,.4)}
+.gate-form{display:flex;gap:8px}
+.gate-input{flex:1;min-width:0;padding:12px 16px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:var(--text);font:inherit;font-size:14px;outline:none;transition:border-color .18s var(--ease),box-shadow .18s var(--ease)}
+.gate-input::placeholder{color:rgba(160,143,174,.7)}
+.gate-input:focus{border-color:rgba(176,107,255,.55);box-shadow:0 0 0 3px rgba(176,107,255,.14)}
+.gate-btn{flex:0 0 auto;padding:0 20px;border-radius:14px;background:linear-gradient(135deg,var(--red),var(--violet));border:1px solid rgba(255,255,255,.2);color:#fff;font:inherit;font-size:13.5px;font-weight:700;letter-spacing:.02em;cursor:pointer;box-shadow:0 10px 24px -10px rgba(255,77,109,.95);transition:transform .12s var(--ease),filter .16s}
+.gate-btn:hover{filter:brightness(1.08)}.gate-btn:active{transform:scale(.96)}
+.gate-hint{margin:14px 0 0;text-align:center;font-size:12px;color:var(--gold);opacity:.85}
+.gate-wrong{animation:shake .36s var(--ease)}
+@keyframes shake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-6px)}40%,60%{transform:translateX(6px)}}
+.gate-progress{display:flex;justify-content:center;gap:6px;margin-top:22px}
+.gate-progress span{width:22px;height:3px;border-radius:2px;background:rgba(255,255,255,.12);transition:background .3s var(--ease)}
+.gate-progress span.done{background:var(--gold)}
+.gate-progress.hide{display:none}
+
+.flash{position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:rgba(11,6,16,.94);pointer-events:none}
+.flash span{font-family:Georgia,serif;font-size:clamp(28px,8vw,52px);font-weight:700;letter-spacing:.18em;color:var(--gold);text-shadow:0 0 30px rgba(255,207,92,.9),0 0 60px rgba(255,77,109,.6);animation:flashIn 1.6s var(--ease) both}
+@keyframes flashIn{0%{opacity:0;transform:scale(.92)}20%,75%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.02)}}
+
+/* APP */
+.app{position:relative;height:100dvh;max-width:760px;margin:0 auto;display:flex;flex-direction:column;overflow:hidden;background:radial-gradient(110% 70% at 50% -12%,rgba(176,107,255,.16),transparent 62%),radial-gradient(90% 55% at 50% 112%,rgba(255,77,109,.15),transparent 60%),var(--bg-1);border-left:1px solid rgba(255,255,255,.045);border-right:1px solid rgba(255,255,255,.045);--header-h:64px}
+.app::before{content:"";position:absolute;inset:0;z-index:0;background-image:linear-gradient(45deg,rgba(255,255,255,.024) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.024) 75%),linear-gradient(45deg,rgba(255,255,255,.024) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.024) 75%);background-size:58px 58px;background-position:0 0,29px 29px;pointer-events:none}
+.app>*{position:relative;z-index:1}
+
+.header{flex:0 0 auto;padding:calc(10px + env(safe-area-inset-top)) 14px 6px;z-index:30}
+.header-pill{position:relative;display:flex;align-items:center;gap:10px;padding:8px 10px 8px 8px;border-radius:var(--pill);background:rgba(28,17,36,.72);backdrop-filter:blur(22px) saturate(165%);-webkit-backdrop-filter:blur(22px) saturate(165%);border:1px solid rgba(255,255,255,.1);box-shadow:0 12px 34px -14px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.06);transition:border-color .25s var(--ease),box-shadow .25s var(--ease)}
+.app.is-typing .header-pill{border-color:rgba(78,224,200,.28);box-shadow:0 12px 34px -14px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.06),0 0 0 3px rgba(78,224,200,.06)}
+.icon-btn{width:38px;height:38px;flex:0 0 auto;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);color:var(--text);cursor:pointer;padding:0;transition:background .18s var(--ease),border-color .18s var(--ease),transform .12s var(--ease)}
+.icon-btn:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.18)}
+.icon-btn:active{transform:scale(.93)}
+.icon-btn svg{width:18px;height:18px;opacity:.88}
+
+.logo{position:relative;width:44px;height:44px;flex:0 0 auto;border-radius:50%;overflow:hidden;background:#2a1836;border:1px solid rgba(255,255,255,.16);box-shadow:0 0 0 2px rgba(176,107,255,.18),0 6px 18px -6px rgba(0,0,0,.85)}
+.logo svg{position:absolute;inset:0;width:100%;height:100%}
+.logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
+
+.header-meta{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+.header-title{margin:0;font-family:Georgia,serif;font-size:15.5px;font-weight:700;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.header-slot{position:relative;height:16px;display:block}
+.header-sub,.header-typing{position:absolute;inset:0;margin:0;display:flex;align-items:center;gap:6px;font-size:11.5px;line-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .18s var(--ease),transform .18s var(--ease)}
+.header-sub{color:var(--muted)}
+.header-typing{color:var(--text);opacity:0;transform:translateY(4px);pointer-events:none}
+.header-meta.typing .header-sub{opacity:0;transform:translateY(-4px);pointer-events:none}
+.header-meta.typing .header-typing{opacity:1;transform:none}
+.header-typing .typing-text{overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.typing-dots{display:inline-flex;align-items:center;gap:3px;flex:0 0 auto}
+.typing-dots i{display:block;width:5px;height:5px;border-radius:50%;background:var(--teal);animation:typeBounce 1.15s var(--ease) infinite}
+.typing-dots i:nth-child(2){background:var(--violet);animation-delay:.14s}
+.typing-dots i:nth-child(3){background:var(--red);animation-delay:.28s}
+@keyframes typeBounce{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-4px);opacity:1}}
+.live-dot{width:6px;height:6px;flex:0 0 auto;border-radius:50%;background:var(--teal);box-shadow:0 0 8px rgba(78,224,200,.9);animation:pulse 2.6s var(--ease) infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.82)}}
+.header-sub .sep{opacity:.4}
+#memberCount,#onlineCount{display:inline-block}
+.header-sub .count-pop{animation:countPop .5s var(--ease)}
+@keyframes countPop{0%{transform:none}35%{transform:translateY(-1px) scale(1.15);color:var(--teal)}100%{transform:none}}
+
+.menu{position:absolute;top:calc(100% + 10px);right:6px;width:240px;padding:6px;border-radius:18px;background:rgba(30,18,40,.94);backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);border:1px solid rgba(255,255,255,.12);box-shadow:0 24px 60px -20px rgba(0,0,0,.95);display:none;z-index:40;transform-origin:top right}
+.menu.show{display:block;animation:menuIn .16s var(--ease)}
+@keyframes menuIn{from{opacity:0;transform:scale(.95) translateY(-4px)}to{opacity:1;transform:none}}
+.menu button{display:block;width:100%;padding:10px 12px;text-align:left;font:inherit;font-size:13px;color:var(--text);background:transparent;border:none;border-radius:12px;cursor:pointer;transition:background .15s}
+.menu button:hover{background:rgba(255,255,255,.08)}
+.menu .menu-label{padding:8px 12px 4px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);opacity:.75}
+.menu hr{border:none;height:1px;margin:5px 8px;background:rgba(255,255,255,.09)}
+
+.toast-layer{position:absolute;top:var(--header-h);left:0;right:0;z-index:35;display:flex;flex-direction:column;align-items:center;gap:7px;padding:10px 14px 0;pointer-events:none}
+.join-toast{pointer-events:auto;display:flex;align-items:center;gap:9px;max-width:100%;padding:6px 13px 6px 6px;border-radius:var(--pill);background:rgba(28,17,36,.88);backdrop-filter:blur(20px) saturate(165%);-webkit-backdrop-filter:blur(20px) saturate(165%);border:1px solid rgba(78,224,200,.34);box-shadow:0 14px 34px -16px rgba(0,0,0,.95),0 0 0 3px rgba(78,224,200,.08);animation:toastIn .34s var(--ease) both;cursor:pointer}
+.join-toast.leave{border-color:rgba(255,77,109,.3);box-shadow:0 14px 34px -16px rgba(0,0,0,.95),0 0 0 3px rgba(255,77,109,.07)}
+.join-toast.out{animation:toastOut .26s var(--ease) both}
+@keyframes toastIn{from{opacity:0;transform:translateY(-10px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes toastOut{to{opacity:0;transform:translateY(-8px) scale(.96)}}
+.toast-av{width:26px;height:26px;flex:0 0 auto;display:grid;place-items:center;border-radius:50%;font-size:10px;font-weight:800;color:#120a18;border:1px solid rgba(255,255,255,.18);overflow:hidden}
+.toast-av img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.toast-text{font-size:12.5px;font-weight:600;color:#eef8f5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toast-text b{font-weight:800}
+.join-toast .toast-text b{color:var(--teal)}
+.join-toast.leave .toast-text b{color:#ffa1b3}
+.toast-badge{flex:0 0 auto;padding-left:9px;margin-left:1px;border-left:1px solid rgba(255,255,255,.14);font-size:9.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--teal);opacity:.8}
+.join-toast.leave .toast-badge{color:#ffa1b3}
+
+.chat{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:6px 14px 10px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.14) transparent}
+.chat::-webkit-scrollbar{width:6px}
+.chat::-webkit-scrollbar-track{background:transparent}
+.chat::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:99px}
+.chat::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.2)}
+.chat-inner{display:flex;flex-direction:column;gap:10px;padding-bottom:6px}
+.date-sep{display:flex;align-items:center;gap:12px;margin:12px 2px 6px;font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.date-sep::before,.date-sep::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,rgba(255,255,255,.15),transparent)}
+.sys{align-self:center;max-width:88%;display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border-radius:var(--pill);font-size:11.5px;font-weight:500;color:var(--muted);background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.07);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.sys svg{width:12px;height:12px;flex:0 0 auto}
+.sys.join{color:#8be0cf;background:rgba(78,224,200,.08);border-color:rgba(78,224,200,.2)}
+.sys.leave{color:#ffa1b3;background:rgba(255,77,109,.08);border-color:rgba(255,77,109,.18)}
+
+.row{display:flex;align-items:flex-start;gap:8px;max-width:100%}
+.row.in{justify-content:flex-start}
+.row.out{justify-content:flex-end}
+.avatar{width:32px;height:32px;flex:0 0 auto;display:grid;place-items:center;margin-top:2px;border-radius:50%;font-size:11.5px;font-weight:800;color:#120a18;border:1px solid rgba(255,255,255,.16);box-shadow:0 4px 12px -6px rgba(0,0,0,.9);overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.avatar.emoji-avatar{font-size:16px}
+.avatar.img-avatar{padding:0}
+.msg-wrap{display:flex;flex-direction:column;max-width:100%}
+.row.in .msg-wrap{align-items:flex-start}
+.row.out .msg-wrap{align-items:flex-end}
+.bubble{position:relative;max-width:min(78%,460px);padding:8px 12px;font-size:14.5px;line-height:1.42;border-radius:16px;cursor:pointer;overflow-wrap:anywhere;word-break:break-word;transition:filter .16s var(--ease)}
+.bubble:hover{filter:brightness(1.09)}
+.bubble:active{filter:brightness(1.14)}
+.in .bubble{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.075);border-radius:16px 16px 16px 5px;color:var(--text)}
+.out .bubble{background:linear-gradient(135deg,var(--red-deep) 0%,#8b2db4 100%);border:1px solid rgba(255,255,255,.15);border-radius:16px 16px 5px 16px;color:#fff;box-shadow:0 10px 26px -14px rgba(201,24,74,.95)}
+.bubble .who{display:block;font-size:11.5px;font-weight:800;letter-spacing:.02em;margin-bottom:2px}
+.bubble .who .role-badge{display:inline-block;font-size:10px;margin-left:3px;opacity:.9}
+.bubble .who .flag{display:inline-block;font-size:10.5px;margin-left:4px;opacity:.75}
+.bubble .txt{white-space:pre-wrap;display:inline}
+.bubble .time{float:right;margin:6px 0 0 10px;font-size:10px;font-weight:600;opacity:.55;user-select:none;letter-spacing:.02em}
+.out .bubble .time{opacity:.72}
+.quote{display:flex;gap:0;margin:0 0 6px;padding:0;border-radius:10px;overflow:hidden;background:rgba(0,0,0,.26);cursor:pointer;transition:background .15s}
+.quote:hover{background:rgba(0,0,0,.36)}
+.quote::before{content:"";width:3px;flex:0 0 auto;background:linear-gradient(180deg,var(--gold),var(--red))}
+.q-body{padding:5px 9px 6px;min-width:0}
+.q-name{display:block;font-size:11px;font-weight:800;margin-bottom:1px;color:var(--gold)}
+.q-text{display:block;font-size:11.5px;opacity:.72;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.out .quote{background:rgba(0,0,0,.2)}
+.out .quote::before{background:rgba(255,255,255,.75)}
+.out .q-name{color:#fff;opacity:.95}
+.out .q-text{color:#fff;opacity:.7}
+.reactions{display:flex;gap:4px;margin-top:4px;flex-wrap:wrap;max-width:min(78%,460px)}
+.row.out .reactions{justify-content:flex-end}
+.reaction-chip{display:inline-flex;align-items:center;gap:3px;padding:3px 8px;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);font-size:12px;color:var(--text);cursor:pointer;transition:all .15s var(--ease);user-select:none}
+.reaction-chip:hover{background:rgba(255,255,255,.12)}
+.reaction-chip.mine{background:rgba(78,224,200,.15);border-color:rgba(78,224,200,.4)}
+.reaction-chip .count{font-size:11px;font-weight:700;opacity:.9}
+
+.reaction-picker{position:fixed;z-index:200;display:flex;gap:2px;padding:6px;border-radius:99px;background:rgba(30,18,40,.96);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border:1px solid rgba(255,255,255,.15);box-shadow:0 18px 40px -14px rgba(0,0,0,.95);opacity:0;pointer-events:none;transform:translateY(6px) scale(.95);transition:opacity .18s var(--ease),transform .18s var(--ease)}
+.reaction-picker.show{opacity:1;pointer-events:auto;transform:translateY(0) scale(1)}
+.reaction-picker button{width:36px;height:36px;display:grid;place-items:center;border:none;background:transparent;border-radius:50%;font-size:20px;cursor:pointer;transition:transform .12s,background .12s}
+.reaction-picker button:hover{background:rgba(255,255,255,.1);transform:scale(1.2)}
+.reaction-picker button:active{transform:scale(.95)}
+.flash-highlight{animation:highlightFlash 1.2s ease}
+@keyframes highlightFlash{0%,100%{background-color:transparent}40%{background-color:rgba(255,207,92,.18)}}
+
+.composer{flex:0 0 auto;position:relative;padding:6px 14px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(to top,rgba(11,6,16,.94) 40%,rgba(11,6,16,0))}
+.unread-pill{position:absolute;left:50%;bottom:calc(100% - 6px);transform:translate(-50%,12px);z-index:25;display:inline-flex;align-items:center;gap:7px;padding:8px 16px 8px 12px;border-radius:var(--pill);font:inherit;font-size:12.5px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--red-deep),#8b2db4);border:1px solid rgba(255,255,255,.22);box-shadow:0 14px 32px -12px rgba(0,0,0,.95);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .26s var(--ease),transform .26s var(--ease);overflow:hidden}
+.unread-pill.show{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+.unread-pill svg{width:14px;height:14px}
+.unread-pill .unread-count{min-width:18px;height:18px;display:grid;place-items:center;padding:0 5px;border-radius:99px;background:rgba(255,255,255,.22);font-size:11px}
+.pill-progress{position:absolute;bottom:0;left:0;height:2px;width:0%;background:linear-gradient(90deg,var(--teal),var(--violet));transition:width .1s linear}
+.reply-bar{display:none;align-items:stretch;gap:10px;margin:0 4px 8px;padding:8px 10px 8px 0;border-radius:14px;background:rgba(255,207,92,.07);border:1px solid rgba(255,207,92,.22);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 26px -18px rgba(0,0,0,.95)}
+.reply-bar.show{display:flex;animation:slideUp .18s var(--ease)}
+@keyframes slideUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.reply-accent{width:3px;flex:0 0 auto;border-radius:2px;background:linear-gradient(180deg,var(--gold),var(--red));margin-left:10px}
+.reply-body{flex:1 1 auto;min-width:0}
+.reply-name{display:block;font-size:11.5px;font-weight:800;color:var(--gold);margin-bottom:1px}
+.reply-text{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.reply-close{width:28px;height:28px;flex:0 0 auto;align-self:center;display:grid;place-items:center;border-radius:50%;background:transparent;border:none;color:var(--muted);cursor:pointer;transition:background .16s,color .16s}
+.reply-close:hover{background:rgba(255,255,255,.1);color:var(--text)}
+.reply-close svg{width:14px;height:14px}
+.composer-pill{display:flex;align-items:center;gap:4px;padding:6px;border-radius:var(--pill);background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.035));backdrop-filter:blur(24px) saturate(170%);-webkit-backdrop-filter:blur(24px) saturate(170%);border:1px solid rgba(255,255,255,.11);box-shadow:0 16px 40px -18px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.07);transition:border-color .2s var(--ease),box-shadow .2s var(--ease)}
+.composer-pill:focus-within{border-color:rgba(176,107,255,.45);box-shadow:0 16px 40px -18px rgba(0,0,0,.95),0 0 0 3px rgba(176,107,255,.13)}
+.pill-btn{width:38px;height:38px;flex:0 0 auto;display:grid;place-items:center;padding:0;border:none;border-radius:50%;background:transparent;color:var(--muted);cursor:pointer;transition:color .16s,background .16s,transform .12s var(--ease)}
+.pill-btn:hover{color:var(--text);background:rgba(255,255,255,.07)}
+.pill-btn:active{transform:scale(.9)}
+.pill-btn svg{width:20px;height:20px}
+.msg-input{flex:1 1 auto;min-width:0;padding:8px 2px;background:transparent;border:none;outline:none;font:inherit;font-size:14.5px;color:var(--text)}
+.msg-input::placeholder{color:rgba(160,143,174,.72)}
+.send-btn{width:40px;height:40px;flex:0 0 auto;display:grid;place-items:center;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:linear-gradient(135deg,var(--red),var(--violet));color:#fff;cursor:pointer;box-shadow:0 10px 24px -10px rgba(255,77,109,.95);transition:transform .12s var(--ease),filter .16s,box-shadow .16s,opacity .16s}
+.send-btn:hover{filter:brightness(1.08);box-shadow:0 12px 28px -10px rgba(255,77,109,1)}
+.send-btn:active{transform:scale(.92)}
+.send-btn:disabled{opacity:.35;cursor:default;filter:grayscale(.5);box-shadow:none}
+.send-btn svg{width:19px;height:19px}
+
+@keyframes enter{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}
+.row,.sys,.date-sep{animation:enter .26s var(--ease) both}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}.typing-dots i{animation:none;opacity:.8}}
+</style>
+</head>
+<body>
+
+<div class="gate" id="gate">
+  <div class="gate-card">
+    <div class="gate-stage active" data-stage="1">
+      <div class="gate-emblem">🃏</div>
+      <h2 class="gate-title">The Rabbit Hole</h2>
+      <p class="gate-sub">The ticket was real. Prove you can read what isn't there.</p>
+      <div class="gate-riddle">"I have a grin but no face, a tail but no body. Follow me down."</div>
+      <form class="gate-form" data-form="1">
+        <input class="gate-input" placeholder="Who am I?" autocomplete="off" spellcheck="false">
+        <button class="gate-btn" type="submit">Descend</button>
+      </form>
+      <p class="gate-hint" data-hint="1" hidden></p>
+    </div>
+    <div class="gate-stage" data-stage="2">
+      <div class="gate-emblem">🫖</div>
+      <h2 class="gate-title">The Mad Tea Party</h2>
+      <p class="gate-sub">The Caterpillar forgot how to speak. The Hatter handed you a mirror.</p>
+      <div class="gate-reversed">ereh dam lla er'eW</div>
+      <form class="gate-form" data-form="2">
+        <input class="gate-input" placeholder="Unscramble the sentence" autocomplete="off" spellcheck="false">
+        <button class="gate-btn" type="submit">Pour the tea</button>
+      </form>
+      <p class="gate-hint" data-hint="2" hidden></p>
+    </div>
+    <div class="gate-stage" data-stage="3">
+      <div class="gate-emblem">🪞</div>
+      <h2 class="gate-title">The Mirror</h2>
+      <p class="gate-sub">The Queen demands the passphrase. It glowed for a moment — did you catch it?</p>
+      <form class="gate-form" data-form="3">
+        <input class="gate-input" placeholder="Speak the passphrase" autocomplete="off" spellcheck="false">
+        <button class="gate-btn" type="submit">Cross over</button>
+      </form>
+      <p class="gate-hint" data-hint="3" hidden></p>
+    </div>
+    <div class="gate-stage" data-stage="4">
+      <div class="gate-emblem">👤</div>
+      <h2 class="gate-title">You Made It</h2>
+      <p class="gate-sub">The group is waiting. What should they call you?</p>
+      <form class="gate-form" data-form="4">
+        <input class="gate-input" placeholder="Your name" maxlength="24" autocomplete="off">
+        <button class="gate-btn" type="submit">Join the party</button>
+      </form>
+    </div>
+    <div class="gate-progress">
+      <span data-step="1"></span><span data-step="2"></span><span data-step="3"></span>
+    </div>
+  </div>
+</div>
+
+<div class="flash" id="flash" hidden><span>TEA-AND-ROSES</span></div>
+<div class="reaction-picker" id="reactionPicker" role="toolbar"></div>
+
+<div class="app" id="app" hidden>
+  <header class="header">
+    <div class="header-pill">
+      <button class="icon-btn" id="backBtn" aria-label="Go back">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <div class="logo">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4d6d"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs>
+          <rect width="48" height="48" fill="url(#lg)"/>
+          <path d="M12 19 L24 7 L36 19 Z" fill="#ffcf5c"/>
+          <circle cx="13" cy="18.5" r="2.4" fill="#ff4d6d"/>
+          <circle cx="35" cy="18.5" r="2.4" fill="#4ee0c8"/>
+          <circle cx="24" cy="29" r="11" fill="#f7edf9"/>
+          <circle cx="20" cy="27" r="1.9" fill="#150c1c"/>
+          <circle cx="28" cy="27" r="1.9" fill="#150c1c"/>
+          <path d="M19 32 q5 4.5 10 0" stroke="#c9184a" stroke-width="1.9" fill="none" stroke-linecap="round"/>
+        </svg>
+        <img src="logo.png" alt="" onerror="this.remove()">
+      </div>
+      <div class="header-meta">
+        <h1 class="header-title">The Wrong Tea Party</h1>
+        <div class="header-slot">
+          <p class="header-sub" id="headerSub">
+            <span class="live-dot"></span>
+            <span id="memberCount">437 members</span>
+            <span class="sep">·</span>
+            <span id="onlineCount">143 online</span>
+          </p>
+          <p class="header-typing" id="headerTyping" aria-hidden="true">
+            <span class="typing-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="typing-text" id="typingText"></span>
+          </p>
+        </div>
+      </div>
+      <button class="icon-btn" id="menuBtn" aria-label="More options" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="6" cy="12" r="1.85"/><circle cx="12" cy="12" r="1.85"/><circle cx="18" cy="12" r="1.85"/></svg>
+      </button>
+      <div class="menu" id="menu" role="menu">
+        <div class="menu-label">Group</div>
+        <button data-action="settings">Group settings</button>
+        <button data-action="clear-chat">Clear chat history</button>
+        <hr>
+        <div class="menu-label">Danger</div>
+        <button data-action="reset">Burn the ticket</button>
+      </div>
+    </div>
+  </header>
+  <div class="toast-layer" id="toastLayer" aria-live="polite" aria-atomic="false"></div>
+  <main class="chat" id="chat" aria-live="polite">
+    <div class="chat-inner" id="chatInner"></div>
+  </main>
+  <div class="composer">
+    <button class="unread-pill" id="unreadPill" aria-label="Jump to latest messages">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+      <span class="unread-count" id="unreadCount">1</span>
+      <span>new</span>
+      <span class="pill-progress" id="pillProgress"></span>
+    </button>
+    <div class="reply-bar" id="replyBar">
+      <span class="reply-accent"></span>
+      <div class="reply-body">
+        <span class="reply-name" id="replyName"></span>
+        <span class="reply-text" id="replyText"></span>
+      </div>
+      <button type="button" class="reply-close" id="replyClose" aria-label="Cancel reply">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <form class="composer-pill" id="composerForm" autocomplete="off">
+      <button type="button" class="pill-btn" aria-label="Record voice message">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg>
+      </button>
+      <button type="button" class="pill-btn" aria-label="Attach image">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M4 17l4.6-4.6a2 2 0 0 1 2.8 0L16 17"/><path d="M14.6 14.6l1.6-1.6a2 2 0 0 1 2.8 0L21 15"/></svg>
+      </button>
+      <input class="msg-input" id="msgInput" type="text" placeholder="Whisper into the rabbit hole…" enterkeyhint="send" aria-label="Message">
+      <button type="submit" class="send-btn" id="sendBtn" aria-label="Send message" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg>
+      </button>
+    </form>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ============================================================
+     HELPERS
+     ============================================================ */
+  const PALETTE = ['#b06bff','#4ee0c8','#ffcf5c','#ff7ba9','#7dc4ff','#ffa057','#ff6b6b','#8bd17c'];
+  const colorFor = (name) => { let h = 0; for (const c of name) h = (h * 31 + c.charCodeAt(0)) >>> 0; return PALETTE[h % PALETTE.length]; };
+  const initials = (name) => name.trim().split(/\s+/).slice(0,2).map(w => w[0]).join('').toUpperCase();
+  const clock = (ts) => { const d = ts ? new Date(ts) : new Date(); return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); };
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+  const rand = (min, max) => min + Math.random() * (max - min);
+  const normalize = (s) => s.toLowerCase().replace(/[^a-z ]/g, '').replace(/\s+/g, ' ').trim();
+
+  const ICON = {
+    plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+    minus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14"/></svg>'
+  };
+
+  const REACTION_EMOJIS = ['🎪','🫖','🃏','❤️','😂','👀','🔥','💯','😭','🙌'];
+  const TOTAL_MEMBERS = 437;
+
+  /* ============================================================
+     PERSISTENCE
+     ============================================================ */
+  const LS_UNLOCKED = 'wtp_unlocked_v5';
+  const LS_MESSAGES = 'wtp_messages_v5';
+  const LS_COUNTS   = 'wtp_counts_v5';
+  const LS_USERNAME = 'wtp_username_v5';
+  const LS_SELF     = 'wtp_self_v5';
+  const MAX_SAVED   = 500;
+
+  function dateKey(ts) {
+    const d = new Date(ts);
+    return d.getFullYear() + '-' + d.getMonth() + '-' + d.getDate();
+  }
+  function dateLabel(ts) {
+    const dk = dateKey(ts);
+    if (dk === dateKey(Date.now())) return 'Today';
+    if (dk === dateKey(Date.now() - 86400000)) return 'Yesterday';
+    const d = new Date(ts);
+    const diff = Math.floor((Date.now() - d) / 86400000);
+    if (diff >= 0 && diff < 7) return d.toLocaleDateString('en-US', { weekday: 'long' });
+    return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  }
+
+  function saveMessages() {
+    try {
+      const toSave = allMessages.filter(m => m.type !== 'date').slice(-MAX_SAVED);
+      localStorage.setItem(LS_MESSAGES, JSON.stringify(toSave));
+    } catch {}
+  }
+  function loadSavedMessages() {
+    try { return JSON.parse(localStorage.getItem(LS_MESSAGES) || '[]'); } catch { return []; }
+  }
+  function saveCounts() {
+    try { localStorage.setItem(LS_COUNTS, JSON.stringify({ memberTotal, onlineTotal })); } catch {}
+  }
+  function loadCounts() {
+    try { return JSON.parse(localStorage.getItem(LS_COUNTS) || 'null'); } catch { return null; }
+  }
+
+  /* ============================================================
+     BOTS — 22 personalities
+     ============================================================ */
+  const BOTS = [
+    { id:'chinedu', name:'Chinedu Okafor', role:'mod', flag:'🇳🇬', avatar:{type:'pravatar',seed:'chinedu-okafor'}, typingDelay:[2200,3400],
+      lines:['Good morning family. Hope una slept well.','Make una no fight. We get rules for a reason.','I don talk am before. Respect everyone for here.','Chill. No wahala. Let\'s keep it peaceful.','Whoever dey start jollof war, I dey watch you 😂','This group na family. Act like it.','Any issue, DM me or Adaeze. No do am for here.','How body? Hope una dey kampe.','Somebody\'s been real quiet today 👀','Nice one. Carry go 🫡'] },
+    { id:'adaeze', name:'Adaeze Nwosu', role:'mod', flag:'🇳🇬', avatar:{type:'pravatar',seed:'adaeze-nwosu'}, typingDelay:[1800,2800],
+      lines:['If you can\'t be nice, be quiet. Simple.','Please read the pinned rules before una post.','Deji, what did you do this time 😂','I\'m not going to say it again. Respect everyone.','The group is growing fast. Let\'s not mess it up.','I see everything. Don\'t test me 😏','You know wetin you do. Don\'t act innocent 😂','New members, welcome. Read the rules first.','Any problem, my DMs are open.','We don\'t tolerate disrespect in this group. Full stop.'] },
+    { id:'marcus', name:'Marcus Williams', role:'mod', flag:'🇺🇸', avatar:{type:'pravatar',seed:'marcus-williams'}, typingDelay:[1600,2600],
+      lines:['y\'all good? just checking in','No disrespect but that take was wild 😂','I ain\'t finna argue about jollof again','Respect all opinions, even the wrong ones 😂','We got 437 people here. That\'s a whole movement.','Just a reminder, keep it civil.','Y\'all sleep on Atlanta food, no cap','If you\'re new here, welcome. We\'re chill.','Not me being the voice of reason 😂','Somebody bring good vibes today, I\'m tired'] },
+    { id:'olumide', name:'Olumide "BigMide" Adebayo', flag:'🇳🇬', avatar:{type:'pravatar',seed:'olumide-adebayo'}, typingDelay:[2000,3000],
+      lines:['Just landed from Dubai. Lagos weather is unmatched 🛩️','Who\'s at the club tonight? Table on me 💰','G63 or Urus? Asking for a friend 😎','Bought a new property in Ikoyi. Blessings.','Big moves only. Small talk nah for small people.','New Rolex just came in. Come see am.','My people, money dey. Na peace remain.','Anybody wey wan invest for real estate, holla.','Lagos is a lifestyle. Some just don\'t get it.','This group has class. That\'s why I\'m here.'] },
+    { id:'kelechi', name:'Kelechi "Kels" Umeh', flag:'🇳🇬', avatar:{type:'initials'}, typingDelay:[2400,3600],
+      lines:['Quiet money > loud money. Always.','Just closed a deal. Nothing loud, just blessings.','Silence is the loudest flex.','Those of us that dey make moves no dey talk too much.','What\'s the next play? DM me.','Ikoyi is quiet today. Perfect.','I prefer the shadows. Light is for the stage.','Anyone into early-stage startups? Let\'s talk.','Just because you don\'t see am no mean say e no dey happen.','Ambition is quiet. Results speak.'] },
+    { id:'folake', name:'Dr. Folake Ogundipe', flag:'🇳🇬', avatar:{type:'pravatar',seed:'folake-ogundipe'}, typingDelay:[2000,3000],
+      lines:['Just finished a 12-hour shift. Lagos hospitals are no joke.','Health is wealth, truly. Take care of yourselves.','Reading about a new study on sleep. Fascinating stuff.','Please, people should stop self-medicating. See a doctor.','Anyone else into medical history? I find it fascinating.','The body is a marvel. Every day I\'m reminded.','Just published a paper. First one in a while.','Rest is not a luxury. It\'s a necessity.','Take your vitamins, drink water. Simple.','The conversation here is always interesting.'] },
+    { id:'aisha', name:'Aisha Mohammed', flag:'🇳🇬', avatar:{type:'pravatar',seed:'aisha-mohammed'}, typingDelay:[2200,3200],
+      lines:['Just got back from court. Long day.','The constitution is a love letter to the future. Sometimes we forget.','Abuja traffic is a different beast entirely 😂','Reading a fascinating book on constitutional law.','Anyone else think the legal system needs reform? Just me?','Just filed a new case. Excited about this one.','Law is poetry with rules.','Northern food > southern food. Fight me 😂','I love that this group has different perspectives.','Working on a brief tonight. Wish me luck.'] },
+    { id:'tunde', name:'Tunde Bakare', flag:'🇳🇬', avatar:{type:'initials'}, typingDelay:[1400,2400],
+      lines:['E dey be like say today go long o 😂','Guy I just woke up, sapa is real','Aunty leave me na 😭','This heat no dey do anybody justice 🥵','Omo, una too much 😂','No wahala, we go manage am','Wetin dey happen for here?','I swear, this group sweet me','Who else dey hustle today?','Oya make we talk something interesting','Somebody should buy me lunch abeg 😂'] },
+    { id:'deji', name:'Deji', flag:'🇳🇬', avatar:{type:'initials'}, typingDelay:[1300,2100],
+      lines:['Guy I just woke up, what did I miss 😂','Rules rules rules. Which one did I break this time 😭','Aunty Adaeze no vex 😂','Jollof war don start again 💀','Somebody bring jollof to the next meetup, I\'m serious','Omo this group is too funny','Oya who\'s got gist for me today?','Wahala dey o','See me see trouble 😂','Sharp sharp, let\'s gist','Na food dey my mind always 😂'] },
+    { id:'funke', name:'Funke Adeyemi', flag:'🇳🇬', avatar:{type:'picsum',id:1015}, typingDelay:[1500,2500],
+      lines:['Ehn ehn, wetin I miss?','Tunde you\'re always complaining 😂','Aunty no do me like this na 😂','We don blow o 🎉🎉🎉','Deji we know say na food dey your mind 😂','How body? This heat no dey smile.','Make una no fight. Let\'s enjoy ourselves.','Who else is cooking today?','I\'m making egusi soup tonight. Who wants some? 😂','This group has become my second family honestly','See gist o 😂'] },
+    { id:'ngozi', name:'Ngozi Eze', flag:'🇳🇬', avatar:{type:'picsum',id:1025}, typingDelay:[1900,2900],
+      lines:['Has anyone tried the new restaurant on the Island?','The new joiner etiquette is a good idea actually.','I think we should have more of these discussions.','The group has grown so much in a few months.','What do you all think about the new policy?','There\'s always more to learn.','I appreciate the thoughtful conversations here.','Lagos has some hidden gems honestly.','Who\'s reading anything interesting lately?','We should do a book club or something.'] },
+    { id:'yemi', name:'Yemi07', flag:'🇳🇬', avatar:{type:'dicebear',style:'adventurer',seed:'yemi07'}, typingDelay:[1000,1800],
+      lines:['😭 here we go again','we\'re unstoppable fr 🔥','noted mod 🫡','y\'all in different timezones and still active 💀','lowkey this group is a vibe','no cap, best group on the internet','who else is procrastinating rn 😂','ngl I almost forgot to check in today','this is why I love this group','real ones know 💯'] },
+    { id:'emeka', name:'Emeka Obi', flag:'🇳🇬', avatar:{type:'initials'}, typingDelay:[2200,3400],
+      lines:['Lagos is a state of mind honestly.','It\'s the diversity honestly. People from everywhere.','There\'s a lesson in everything, even the small things.','The group is growing. That means something.','Sometimes the quietest people have the loudest thoughts.','I think we should all take a moment today.','Not everything is about money. Some things are about peace.','The best conversations happen when we listen.','Nigeria has so much potential. The people especially.','Respect is not earned, it\'s given. Then it\'s returned.'] },
+    { id:'jasmine', name:'Jasmine Carter', flag:'🇨🇦', avatar:{type:'pravatar',seed:'jasmine-carter'}, typingDelay:[1200,2000],
+      lines:['morning!! ☀️','omg y\'all I\'m so tired today 😩','this group is literally the best','wait that\'s actually so cute 🥺','not me crying at 3am for no reason 😭','does anyone else feel like this week is going slow?','y\'all I got lost in Lagos in my dream last night 😂','sending good vibes to everyone 💕','okay but like... when\'s the next meetup?','someone tell me a joke I\'m bored 😭'] },
+    { id:'sophie', name:'Sophie Laurent', flag:'🇨🇦', avatar:{type:'pravatar',seed:'sophie-laurent'}, typingDelay:[1800,2800],
+      lines:['hello everyone 🌸','the vibes in here are immaculate','sending love from Montreal ❄️','just finished a painting, feeling inspired','can we talk about how good the new Burna album is?','what about ghanaian jollof though? 👀','c\'est la vie, right?','I love how diverse this group is honestly','someone recommend me a good show please','the energy here is unmatched ✨'] },
+    { id:'liam', name:'Liam Tremblay', flag:'🇨🇦', avatar:{type:'initials'}, typingDelay:[2400,3600],
+      lines:['morning from Vancouver. We\'re getting snow today ❄️','Fair point. Will review.','I\'ll be there.','That\'s a good idea actually.','Not much happening here, just work.','Anyone else a night owl?','The conversation here is always interesting.','I appreciate the diversity of perspectives.','Have a good day everyone.','Back to lurking 👀'] },
+    { id:'aaliyah', name:'Aaliyah Jackson', flag:'🇺🇸', avatar:{type:'pravatar',seed:'aaliyah-jackson'}, typingDelay:[1100,1900],
+      lines:['periodt. that\'s it.','not me agreeing with Deji 😭','if it\'s not spicy I\'m not going','that part. we worldwide now','no cap, this group is elite','I\'m not finna argue today, I\'m just here for vibes','okay but like, the jollof debate is tired','y\'all better be nice to the new members','not me being the only one with sense 😂','we stan a respectful group 💅'] },
+    { id:'bigmike', name:'Big Mike', flag:'🇺🇸', avatar:{type:'emoji',emoji:'🥩'}, typingDelay:[1700,2700],
+      lines:['made breakfast tacos, wish y\'all could smell em','anyone got a good jollof recipe? I\'m trying to get better','bro it\'s only Monday and I\'m already tired 💀','cheers y\'all 🎉','I ain\'t touching this convo with a 10 foot pole 😂','y\'all sleeping on Texas BBQ, no cap','food is the universal language fr','who\'s eating good today?','I\'m tryna plan a trip to Lagos, any tips?','the jollof war is never ending 😂'] },
+    { id:'scarlett', name:'Scarlett "Scar" Mitchell', flag:'🇦🇺', avatar:{type:'pravatar',seed:'scarlett-mitchell'}, typingDelay:[1600,2600],
+      lines:['morning from Melbourne! just got back from the beach 🏖️','y\'all are so active at weird hours 😂','fair dinkum, this group is a vibe','no worries mate, I\'m just here for the banter','anyone else watch the cricket last night?','the heat here is different — dry, not humid. I\'ll take it.','just tried making jollof for the first time. Might have botched it 😬','cheers for the welcome everyone 🍻','how\'s everyone\'s week going?','I reckon we should plan an Aussie meetup'] },
+    { id:'joel', name:'Joel "Joely" Pemberton', flag:'🇦🇺', avatar:{type:'picsum',id:1016}, typingDelay:[1700,2700],
+      lines:['surf\'s up down here 🌊','morning from Sydney, just caught a few waves','yeah nah, that\'s wild mate','anyone else here from Aus?','beach > office any day','sun\'s out, laptop closed ☀️','this group\'s got the right energy','fair go, give the newbies a chance 😂','I\'m off for a swim, back in a bit','cheers everyone 🍻'] },
+    { id:'thandi', name:'Thandiwe Nkosi', flag:'🇿🇦', avatar:{type:'pravatar',seed:'thandiwe-nkosi'}, typingDelay:[1900,2900],
+      lines:['hello from Jo\'burg! 🇿🇦','the sunsets here are something else','just finished a long day at work, catching up on the chat','how\'s everyone doing tonight?','I love the diversity in this group honestly','anyone else think about moving abroad?','this week has been too long','sending love from South Africa ❤️','what\'s everyone listening to today?','hope you\'re all well 🙏'] },
+    { id:'chris', name:'Chris Osei', flag:'🇬🇧', avatar:{type:'initials'}, typingDelay:[2000,3000],
+      lines:['evening from London. Just got off the tube.','the weather here is as grim as ever 🌧️','Ghanaian jollof will always win, I said what I said.','anyone else here from the UK?','Lagos energy >> London energy, I\'ll admit it.','back home next month, can\'t wait','what\'s everyone up to this weekend?','this group is like a big family','good vibes only ✌️','cheers from across the pond'] }
+  ];
+  const BOT_BY_NAME = {};
+  BOTS.forEach(b => BOT_BY_NAME[b.name] = b);
+
+  /* ============================================================
+     GENERIC LINES — non-voice joiners occasionally say these
+     ============================================================ */
+  const GENERIC_LINES = [
+    'hi everyone 👋','just joined, love the vibe here','this group is 🔥','hello from Lagos','morning all ☀️',
+    'hope everyone\'s having a good day','who\'s online?','the notifications here are wild 😂','great group fr',
+    'I was told this is the place to be','finally joined!','yo yo yo','what did I miss?','this is different from other groups honestly',
+    'lurking but enjoying everything','the energy here is immaculate','I love how active this is','na wa o 😂',
+    'just catching up on everything','nice to meet everyone','been following for a while, finally joined','hey gang',
+    'this is my new favourite place','who else just joined?','respect to the mods for real','I should probably sleep but this is too good 😂',
+    'the notifs 😭','okay but this group is elite','cheers all','salutations ✨','how far?','see me here o',
+    'the way this chat flows is crazy','real ones know','this is exactly what I needed','I\'m never leaving this group',
+    'you guys are hilarious','the diversity here is unmatched','respect from Lagos 🇳🇬','respect from Toronto 🇨🇦',
+    'respect from Sydney 🇦🇺','respect from London 🇬🇧','respect from Joburg 🇿🇦','just vibing here','what a community',
+    'anyone else here from my side?','the vibes are unmatched','ngl this made my day','I\'m here for the gist',
+    'just got off work, catching up 📱','good evening everyone','this group is a whole family honestly','sharp sharp'
+  ];
+
+  /* ============================================================
+     THREADS — 22 conversation scenes
+     ============================================================ */
+  const THREADS = [
+    { id:'jollof', energy:'high', msgs:[
+      { from:'Deji', text:'Oya who dey ready for the jollof war today 😂' },
+      { from:'Funke Adeyemi', text:'Deji not again 😭 we discussed this last week' },
+      { from:'Big Mike', text:'I\'m staying out of this one this time 💀', replyTo:1 },
+      { from:'Aaliyah Jackson', text:'Nigerian jollof. Periodt. Close the thread.' },
+      { from:'Chris Osei', text:'Ghanaian jollof entered the chat 👀' },
+      { from:'Deji', text:'Chris you better take that back before I cry 😭', replyTo:4 },
+      { from:'Funke Adeyemi', text:'Ghana jollof is nice but let\'s be honest with ourselves 😂', replyTo:4 },
+      { from:'Big Mike', text:'y\'all are wild. I just wanted a recipe 😂', replyTo:5 },
+      { from:'Tunde Bakare', text:'Every time. Every single time 💀' },
+      { from:'Chris Osei', text:'I said what I said. Ghana jollof is elite.', replyTo:6 }
+    ]},
+    { id:'heat', energy:'medium', msgs:[
+      { from:'Tunde Bakare', text:'This heat is not smiling today. I don sweat finish 🥵' },
+      { from:'Funke Adeyemi', text:'Tunde you\'re always complaining about heat 😂' },
+      { from:'Tunde Bakare', text:'Aunty because e dey hot na 😭', replyTo:1 },
+      { from:'Jasmine Carter', text:'okay but like... is it worse than Toronto humidity? genuinely asking' },
+      { from:'Tunde Bakare', text:'Jasmine Toronto humidity is a joke compared to Lagos. No comparison.', replyTo:3 },
+      { from:'Deji', text:'Toronto girl don\'t come and lie for here 😂', replyTo:3 },
+      { from:'Jasmine Carter', text:'I\'m just saying!! y\'all act like Lagos invented heat 😭' },
+      { from:'Funke Adeyemi', text:'Jasmine she don try. But Lagos heat na different level.' }
+    ]},
+    { id:'bigmide', energy:'high', msgs:[
+      { from:'Olumide "BigMide" Adebayo', text:'Just landed from Dubai. Lagos weather is unmatched 🛩️' },
+      { from:'Deji', text:'BigMide welcome back o. Bring something for us now 😂' },
+      { from:'Olumide "BigMide" Adebayo', text:'The usual. Come to the club tonight, table on me 😎', replyTo:1 },
+      { from:'Kelechi "Kels" Umeh', text:'Quiet money > loud money. Always.' },
+      { from:'Olumide "BigMide" Adebayo', text:'Kels you can\'t be quiet forever 😂', replyTo:3 },
+      { from:'Tunde Bakare', text:'Omo the way I want to be BigMide when I grow up 😭' },
+      { from:'Kelechi "Kels" Umeh', text:'Tunde focus on the work, the money will follow.' },
+      { from:'Olumide "BigMide" Adebayo', text:'Tunde come to the club, first drink on me 😂', replyTo:5 }
+    ]},
+    { id:'doctor', energy:'low', msgs:[
+      { from:'Dr. Folake Ogundipe', text:'Just finished a 12-hour shift. Lagos hospitals are no joke.' },
+      { from:'Adaeze Nwosu', text:'Doctor you try. Rest well 🙏' },
+      { from:'Funke Adeyemi', text:'Folake please rest o. We need you healthy.' },
+      { from:'Dr. Folake Ogundipe', text:'Thank you both. I\'m going straight to bed.', replyTo:1 },
+      { from:'Jasmine Carter', text:'12 hours?? that\'s insane, respect 🫡' },
+      { from:'Dr. Folake Ogundipe', text:'It\'s the job. But I love it.', replyTo:4 }
+    ]},
+    { id:'dream', energy:'high', msgs:[
+      { from:'Jasmine Carter', text:'omg y\'all I dreamt I was in Lagos and I got lost 😂' },
+      { from:'Deji', text:'Jasmine na so Lagos be. You go get lost plenty times 😂' },
+      { from:'Jasmine Carter', text:'I ended up in a market?? there were like 40 people calling me "oyibo" 😭' },
+      { from:'Funke Adeyemi', text:'Jasmine they were welcoming you na 😂', replyTo:2 },
+      { from:'Tunde Bakare', text:'The way I know they were shouting "oyibo! oyibo!" 😂😂', replyTo:2 },
+      { from:'Jasmine Carter', text:'I was SCARED but also kinda loved it ngl' },
+      { from:'Sophie Laurent', text:'that\'s actually so cute 🥺', replyTo:5 },
+      { from:'Deji', text:'Jasmine next time come in real life. I\'ll show you Lagos proper.', replyTo:5 }
+    ]},
+    { id:'beach', energy:'medium', msgs:[
+      { from:'Scarlett "Scar" Mitchell', text:'morning from Melbourne! just got back from the beach 🏖️' },
+      { from:'Joel "Joely" Pemberton', text:'Scar you\'re making us all jealous mate 😂' },
+      { from:'Scarlett "Scar" Mitchell', text:'Joel you were literally there with me yesterday 😂', replyTo:1 },
+      { from:'Joel "Joely" Pemberton', text:'Yeah but today\'s beach is better than yesterday\'s 😂', replyTo:2 },
+      { from:'Chris Osei', text:'It\'s raining here in London. Please stop.' },
+      { from:'Scarlett "Scar" Mitchell', text:'Chris come to Melbourne, we\'ll fix that ☀️', replyTo:4 },
+      { from:'Marcus Williams', text:'everyone out here living their best life while I\'m stuck at work 😭' }
+    ]},
+    { id:'mod', energy:'medium', msgs:[
+      { from:'Adaeze Nwosu', text:'Quick reminder: please keep it respectful in the chat. We\'re all adults here.' },
+      { from:'Deji', text:'Aunty who did what now 😭' },
+      { from:'Adaeze Nwosu', text:'Deji you know exactly what you did.', replyTo:1 },
+      { from:'Chinedu Okafor', text:'Deji behave yourself 😂', replyTo:1 },
+      { from:'Deji', text:'I didn\'t even do anything this time I swear 😭😭' },
+      { from:'Funke Adeyemi', text:'Deji we all saw what you did 😂', replyTo:4 },
+      { from:'Tunde Bakare', text:'Deji caught in 4K 📸', replyTo:4 },
+      { from:'Deji', text:'This group is a setup. I\'m being bullied 😭' }
+    ]},
+    { id:'timezones', energy:'low', msgs:[
+      { from:'Liam Tremblay', text:'morning from Vancouver. We\'re getting snow today ❄️' },
+      { from:'Sophie Laurent', text:'montreal is cold too 🥶' },
+      { from:'Marcus Williams', text:'meanwhile it\'s 85 here in Atlanta, make it make sense' },
+      { from:'Yemi07', text:'y\'all in different timezones and still active 💀' },
+      { from:'Thandiwe Nkosi', text:'it\'s 6pm here in Joburg. We\'re all in different worlds 😂', replyTo:3 },
+      { from:'Chris Osei', text:'this group never sleeps honestly', replyTo:3 }
+    ]},
+    { id:'morning', energy:'medium', msgs:[
+      { from:'Chinedu Okafor', text:'Good morning family. Hope una slept well.' },
+      { from:'Tunde Bakare', text:'Morning Oga. Sleep no gree me o, this heat is something else 🥵' },
+      { from:'Chinedu Okafor', text:'Tunde try and rest small today. No too stress.', replyTo:1 },
+      { from:'Funke Adeyemi', text:'Good morning everyone 🌸 how una dey?' },
+      { from:'Jasmine Carter', text:'morning!! ☀️' },
+      { from:'Chinedu Okafor', text:'Morning Jasmine. How Toronto?' },
+      { from:'Jasmine Carter', text:'cold and I\'m tired but we move 💪', replyTo:5 }
+    ]},
+    { id:'cars', energy:'medium', msgs:[
+      { from:'Olumide "BigMide" Adebayo', text:'G63 or Urus? Asking for a friend 😎' },
+      { from:'Tunde Bakare', text:'BigMide you\'re asking for YOU, not for a friend 😂' },
+      { from:'Olumide "BigMide" Adebayo', text:'Tunde I\'m asking for my brother. Don\'t do me like that 😂', replyTo:1 },
+      { from:'Kelechi "Kels" Umeh', text:'Urus. G63 is for people who like to be seen. Urus is for people who know.' },
+      { from:'Olumide "BigMide" Adebayo', text:'Kels that\'s the most Kels thing you\'ve ever said 😂', replyTo:3 },
+      { from:'Deji', text:'Meanwhile I\'m here managing my bicycle 🚲' },
+      { from:'Funke Adeyemi', text:'Deji 😂😂😂', replyTo:5 }
+    ]},
+    { id:'court', energy:'low', msgs:[
+      { from:'Aisha Mohammed', text:'Just got back from court. Long day.' },
+      { from:'Ngozi Eze', text:'Aisha you try. How did it go?' },
+      { from:'Aisha Mohammed', text:'Good actually. We won.', replyTo:1 },
+      { from:'Ngozi Eze', text:'Congratulations! 🎉' },
+      { from:'Emeka Obi', text:'The law is a beautiful thing when it works.', replyTo:2 },
+      { from:'Aisha Mohammed', text:'It doesn\'t always work. But today it did.', replyTo:4 }
+    ]},
+    { id:'weekend', energy:'medium', msgs:[
+      { from:'Scarlett "Scar" Mitchell', text:'anyone got weekend plans? I\'m thinking beach again 🏖️' },
+      { from:'Joel "Joely" Pemberton', text:'Scar you literally live at the beach 😂' },
+      { from:'Scarlett "Scar" Mitchell', text:'and? 😂', replyTo:1 },
+      { from:'Marcus Williams', text:'gonna be working but y\'all have fun 😭' },
+      { from:'Aaliyah Jackson', text:'brunch with the girls. periodt.' },
+      { from:'Big Mike', text:'trying a new BBQ spot. Will report back 🍖' },
+      { from:'Jasmine Carter', text:'movie night with friends!! so excited 🍿' },
+      { from:'Joel "Joely" Pemberton', text:'fair enough, have fun everyone 🍻' }
+    ]},
+    { id:'music', energy:'high', msgs:[
+      { from:'Sophie Laurent', text:'can we talk about the new Burna Boy album?? 🔥' },
+      { from:'Aaliyah Jackson', text:'it\'s been on repeat all week. no skips.' },
+      { from:'Tunde Bakare', text:'Burna no dey miss. Ever.', replyTo:0 },
+      { from:'Yemi07', text:'the way I\'ve had track 4 on loop for 3 days 💀' },
+      { from:'Aisha Mohammed', text:'I still prefer his old stuff honestly', replyTo:3 },
+      { from:'Funke Adeyemi', text:'Aisha you\'re just being difficult 😂', replyTo:4 },
+      { from:'Sophie Laurent', text:'old Burna is great too. But new Burna is on another level.', replyTo:4 }
+    ]},
+    { id:'bookclub', energy:'low', msgs:[
+      { from:'Ngozi Eze', text:'Okay serious question. Should we start a book club?' },
+      { from:'Emeka Obi', text:'I\'m in. What are we reading?' },
+      { from:'Aisha Mohammed', text:'Something with substance. Not another self-help book please.', replyTo:0 },
+      { from:'Ngozi Eze', text:'I was thinking "Half of a Yellow Sun" to start.', replyTo:2 },
+      { from:'Dr. Folake Ogundipe', text:'Adichie is always a good choice.' },
+      { from:'Liam Tremblay', text:'I\'d join if it\'s online. Timezones are tough though.', replyTo:3 },
+      { from:'Ngozi Eze', text:'We can do async discussions. One chapter a week.', replyTo:5 }
+    ]},
+    { id:'football', energy:'high', msgs:[
+      { from:'Marcus Williams', text:'who watched the game last night?? 🏈' },
+      { from:'Big Mike', text:'bro don\'t even. I\'m still mad 💀' },
+      { from:'Aaliyah Jackson', text:'the ref was BLIND. period.' },
+      { from:'Yemi07', text:'I don\'t even watch but the memes were 🔥', replyTo:1 },
+      { from:'Deji', text:'Yemi you\'re always on the sidelines 😂', replyTo:3 },
+      { from:'Marcus Williams', text:'anyway rematch next week. We\'ll see.', replyTo:1 },
+      { from:'Tunde Bakare', text:'Football is stress. I prefer to watch the highlights 😂' }
+    ]},
+    { id:'crypto', energy:'medium', msgs:[
+      { from:'Kelechi "Kels" Umeh', text:'Anyone tracking the market lately? Quiet moves.' },
+      { from:'Olumide "BigMide" Adebayo', text:'Quiet money is still money 😎', replyTo:0 },
+      { from:'Deji', text:'You people and crypto. I\'m still trying to understand 😭' },
+      { from:'Kelechi "Kels" Umeh', text:'Learn first. Don\'t chase. That\'s the only advice.', replyTo:2 },
+      { from:'Emeka Obi', text:'I think we should focus on real value. Not speculation.' },
+      { from:'Kelechi "Kels" Umeh', text:'Emeka that\'s a good mindset. But speculation has its place.', replyTo:4 }
+    ]},
+    { id:'relationship', energy:'medium', msgs:[
+      { from:'Jasmine Carter', text:'okay y\'all I need advice. How do you know when someone likes you?' },
+      { from:'Aaliyah Jackson', text:'girl if you have to ask, they don\'t.' },
+      { from:'Funke Adeyemi', text:'Aaliyah that\'s harsh 😭', replyTo:1 },
+      { from:'Sophie Laurent', text:'I think it depends. Some people are just shy.', replyTo:1 },
+      { from:'Jasmine Carter', text:'that\'s my problem 😭 he\'s so quiet' },
+      { from:'Deji', text:'Jasmine ask him directly. Life is too short.', replyTo:4 },
+      { from:'Funke Adeyemi', text:'Deji giving advice he\'s never taken 😂', replyTo:5 }
+    ]},
+    { id:'travel', energy:'medium', msgs:[
+      { from:'Scarlett "Scar" Mitchell', text:'Thinking of doing a Europe trip next year. Anyone been?' },
+      { from:'Chris Osei', text:'I\'m in London so obviously biased, but yes.', replyTo:0 },
+      { from:'Sophie Laurent', text:'Paris in spring is unmatched honestly 🌸' },
+      { from:'Jasmine Carter', text:'I want to go to Greece so bad 😭' },
+      { from:'Aisha Mohammed', text:'Morocco is underrated. The architecture alone.', replyTo:3 },
+      { from:'Scarlett "Scar" Mitchell', text:'Adding all of these to the list ✅', replyTo:4 },
+      { from:'Chris Osei', text:'Hit me up when you\'re in London. I\'ll show you around.', replyTo:5 }
+    ]},
+    { id:'sunday', energy:'low', msgs:[
+      { from:'Chinedu Okafor', text:'Happy Sunday everyone. Hope una dey enjoy the rest.' },
+      { from:'Funke Adeyemi', text:'Happy Sunday Oga 🌸' },
+      { from:'Thandiwe Nkosi', text:'Happy Sunday from Joburg 🇿🇦' },
+      { from:'Adaeze Nwosu', text:'Rest well everyone. Monday will come whether we like it or not 😂' },
+      { from:'Jasmine Carter', text:'I\'m not ready for Monday 😭', replyTo:3 },
+      { from:'Deji', text:'Jasmine nobody is ready for Monday 😂', replyTo:4 }
+    ]},
+    { id:'family', energy:'medium', msgs:[
+      { from:'Funke Adeyemi', text:'My mum just called to ask when I\'m getting married. Again.' },
+      { from:'Tunde Bakare', text:'Funke na normal thing. My mum asks every week 😂' },
+      { from:'Aisha Mohammed', text:'The pressure is real 😭', replyTo:0 },
+      { from:'Funke Adeyemi', text:'Aisha you too?? At least I\'m not alone 😂', replyTo:2 },
+      { from:'Emeka Obi', text:'Parents want us to be happy in their own way. It\'s love. But exhausting.', replyTo:3 },
+      { from:'Funke Adeyemi', text:'Emeka that\'s actually a beautiful way to put it.', replyTo:4 }
+    ]},
+    { id:'newbie', energy:'high', msgs:[
+      { from:'Adaeze Nwosu', text:'Welcome to all the new members who joined this week! 👋' },
+      { from:'Chinedu Okafor', text:'Yes. Please read the pinned rules. Ask questions if you need help.' },
+      { from:'Marcus Williams', text:'welcome y\'all. this group is chill.' },
+      { from:'Funke Adeyemi', text:'Welcome everyone 🌸 don\'t be shy' },
+      { from:'Jasmine Carter', text:'welcome new friends!! 💕', replyTo:0 },
+      { from:'Tunde Bakare', text:'Welcome o. Make una no fight like Deji 😂', replyTo:0 },
+      { from:'Deji', text:'Tunde leave me out of this one 😭', replyTo:5 },
+      { from:'Adaeze Nwosu', text:'Deji behave. And welcome again everyone.', replyTo:6 }
+    ]}
+  ];
+
+  /* ============================================================
+     REACTIVE RESPONSES (topic-aware)
+     ============================================================ */
+  function detectTopics(text) {
+    const t = text.toLowerCase();
+    const topics = [];
+    if (/jollof|food|eat|hungry|rice|stew|soup/.test(t)) topics.push('food');
+    if (/lagos|nigeria|abuja|naija|pidgin|sapa/.test(t)) topics.push('nigeria');
+    if (/canada|toronto|vancouver|montreal|snow/.test(t)) topics.push('canada');
+    if (/australia|sydney|melbourne|beach/.test(t)) topics.push('australia');
+    if (/work|job|shift|office|boss|hustle/.test(t)) topics.push('work');
+    if (/money|invest|dollar|naira|crypto|flex/.test(t)) topics.push('money');
+    if (/lol|😂|lmao|haha|funny|dead/.test(t)) topics.push('funny');
+    if (/sad|tired|stress|cry|😢|😭/.test(t)) topics.push('sad');
+    if (/love|❤️|miss|cute/.test(t)) topics.push('love');
+    if (/\?$/.test(t.trim())) topics.push('question');
+    return topics.length ? topics : ['general'];
+  }
+  const TOPIC_RESPONDERS = {
+    food:{priority:['Deji','Funke Adeyemi','Big Mike','Chris Osei'],style:'argument'},
+    nigeria:{priority:['Tunde Bakare','Funke Adeyemi','Deji','Chinedu Okafor'],style:'pidgin'},
+    canada:{priority:['Jasmine Carter','Sophie Laurent','Liam Tremblay'],style:'casual'},
+    australia:{priority:['Scarlett "Scar" Mitchell','Joel "Joely" Pemberton'],style:'casual'},
+    work:{priority:['Dr. Folake Ogundipe','Aisha Mohammed','Emeka Obi'],style:'empathetic'},
+    money:{priority:['Olumide "BigMide" Adebayo','Kelechi "Kels" Umeh'],style:'flex'},
+    funny:{priority:['Deji','Yemi07','Tunde Bakare','Aaliyah Jackson'],style:'laugh'},
+    sad:{priority:['Funke Adeyemi','Jasmine Carter','Adaeze Nwosu'],style:'comfort'},
+    love:{priority:['Jasmine Carter','Sophie Laurent','Funke Adeyemi'],style:'sweet'},
+    question:{priority:['Chinedu Okafor','Emeka Obi','Ngozi Eze','Aisha Mohammed'],style:'answer'},
+    general:{priority:['Tunde Bakare','Deji','Yemi07','Marcus Williams','Funke Adeyemi'],style:'acknowledge'}
+  };
+  const RESPONSE_STYLES = {
+    argument:[{text:'Ah here we go again 😂',react:'😂'},{text:'Not this topic again 💀',react:'💀'},{text:'I\'m staying out of this one 😂',react:'😂'},{text:'Okay but you\'re wrong though',react:'👀'}],
+    pidgin:[{text:'Ehen! You don talk am.',react:'💯'},{text:'Na so we see am o 😂',react:'😂'},{text:'My guy you dey correct.',react:'💯'},{text:'No lie, you get point.',react:'💯'}],
+    casual:[{text:'fair enough',react:'💯'},{text:'no cap, agreed',react:'💯'},{text:'honestly same',react:'❤️'},{text:'yesss exactly',react:'🔥'}],
+    empathetic:[{text:'You try. Rest well 🙏',react:'❤️'},{text:'That\'s a lot. Take care of yourself.',react:'🫂'},{text:'Sending strength your way 💪',react:'❤️'},{text:'You\'re doing great, honestly.',react:'❤️'}],
+    flex:[{text:'Big moves only 💰',react:'🔥'},{text:'The grind pays off.',react:'💯'},{text:'Blessings on blessings.',react:'🙌'},{text:'See this one is talking sense 😎',react:'🔥'}],
+    laugh:[{text:'😂😂😂 I can\'t breathe',react:'💀'},{text:'this is too much 💀',react:'😂'},{text:'not me laughing out loud in public 😭',react:'😂'},{text:'you\'re wild for this 😂',react:'🔥'}],
+    comfort:[{text:'sorry you\'re going through this ❤️',react:'🫂'},{text:'sending you love 🫶',react:'❤️'},{text:'we\'re here for you ❤️',react:'❤️'},{text:'this too shall pass 💕',react:'❤️'}],
+    sweet:[{text:'this is so sweet 🥺',react:'❤️'},{text:'awww love this for you ❤️',react:'🥰'},{text:'this made my day 🥰',react:'❤️'},{text:'so wholesome 🥺',react:'❤️'}],
+    answer:[{text:'Good question. Here\'s what I think —',react:null},{text:'Honestly, I\'d say yes.',react:'💯'},{text:'Depends on the situation, but generally yeah.',react:null},{text:'Hmm, that\'s a tricky one.',react:'🤔'}],
+    acknowledge:[{text:'true',react:'💯'},{text:'facts',react:'💯'},{text:'I hear you',react:null},{text:'noted 🫡',react:null},{text:'😂 yeah',react:'😂'}]
+  };
+
+  /* ============================================================
+     STATE
+     ============================================================ */
+  let allMessages = [];
+  let msgCounter = 0;
+  let memberTotal = TOTAL_MEMBERS;
+  let onlineTotal = 143;
+  let unread = 0;
+  let replyTo = null;
+  let typers = new Map();
+  const TYPING_TTL = 3400;
+  let selfName = 'You';
+  let selfId = 'self';
+  let scrolledUp = false;
+  let clickLockUntil = 0;
+  let autoSnapTimer = null;
+  let autoSnapRAF = null;
+  let autoSnapDeadline = 0;
+  let joinQueue = [];
+  let leaveQueue = [];
+  let joinFlushTimer = null;
+  let leaveFlushTimer = null;
+
+  /* ============================================================
+     DOM
+     ============================================================ */
+  const gate = document.getElementById('gate');
+  const flash = document.getElementById('flash');
+  const app = document.getElementById('app');
+  const reactionPicker = document.getElementById('reactionPicker');
+  const stages = gate.querySelectorAll('.gate-stage');
+  const progress = gate.querySelectorAll('.gate-progress span');
+  const progressWrap = gate.querySelector('.gate-progress');
+  const hints = {1: gate.querySelector('[data-hint="1"]'),2: gate.querySelector('[data-hint="2"]'),3: gate.querySelector('[data-hint="3"]')};
+  const wrongCount = {1:0,2:0,3:0};
+
+  let chat, chatInner, form, input, sendBtn, unreadPill, unreadCount, replyBar, replyName, replyText, replyClose,
+      menuBtn, menu, memberCount, onlineCount, toastLayer, typingText, headerEl, headerMeta, backBtn, pillProgress;
+
+  function cacheEls() {
+    chat = document.getElementById('chat');
+    chatInner = document.getElementById('chatInner');
+    form = document.getElementById('composerForm');
+    input = document.getElementById('msgInput');
+    sendBtn = document.getElementById('sendBtn');
+    unreadPill = document.getElementById('unreadPill');
+    unreadCount = document.getElementById('unreadCount');
+    replyBar = document.getElementById('replyBar');
+    replyName = document.getElementById('replyName');
+    replyText = document.getElementById('replyText');
+    replyClose = document.getElementById('replyClose');
+    menuBtn = document.getElementById('menuBtn');
+    menu = document.getElementById('menu');
+    memberCount = document.getElementById('memberCount');
+    onlineCount = document.getElementById('onlineCount');
+    toastLayer = document.getElementById('toastLayer');
+    typingText = document.getElementById('typingText');
+    headerEl = document.querySelector('.header');
+    headerMeta = document.querySelector('.header-meta');
+    backBtn = document.getElementById('backBtn');
+    pillProgress = document.getElementById('pillProgress');
+  }
+
+  /* ============================================================
+     GATE
+     ============================================================ */
+  function showStage(n) {
+    stages.forEach(s => s.classList.toggle('active', +s.dataset.stage === n));
+    progress.forEach(p => p.classList.toggle('done', +p.dataset.step < n));
+    progressWrap.classList.toggle('hide', n === 4);
+    const inp = gate.querySelector(`[data-form="${n}"] .gate-input`);
+    setTimeout(() => inp && inp.focus(), 60);
+  }
+  function shake(card) { card.classList.remove('gate-wrong'); void card.offsetWidth; card.classList.add('gate-wrong'); }
+  function wrong(n, msg) { wrongCount[n]++; shake(gate.querySelector('.gate-card')); const h = hints[n]; if (wrongCount[n] >= 2) { h.hidden = false; h.textContent = msg; } }
+  function unlockApp() {
+    localStorage.setItem(LS_UNLOCKED, '1');
+    gate.style.transition = 'opacity .5s ease';
+    gate.style.opacity = '0';
+    setTimeout(() => { gate.hidden = true; app.hidden = false; initApp(); }, 480);
+  }
+  function flashPassphrase(next) {
+    flash.hidden = false;
+    flash.querySelector('span').style.animation = 'none';
+    void flash.querySelector('span').offsetWidth;
+    flash.querySelector('span').style.animation = 'flashIn 1.6s var(--ease) both';
+    setTimeout(() => { flash.hidden = true; next(); }, 1600);
+  }
+
+  gate.querySelector('[data-form="1"]').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const v = normalize(e.target.querySelector('.gate-input').value);
+    if (v === 'cheshire' || v === 'cheshire cat' || v === 'the cheshire cat') showStage(2);
+    else if (v === 'cat') wrong(1, 'Close. But which cat? It is from Wonderland.');
+    else wrong(1, 'Hint: starts with "C", and its grin disappears first.');
+  });
+  gate.querySelector('[data-form="2"]').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const v = normalize(e.target.querySelector('.gate-input').value);
+    if (v === 'were all mad here' || v === 'we are all mad here') flashPassphrase(() => showStage(3));
+    else wrong(2, 'Hint: read it in the mirror. Six words, starts with "We".');
+  });
+  gate.querySelector('[data-form="3"]').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const v = e.target.querySelector('.gate-input').value.toLowerCase().replace(/[^a-z]/g, '');
+    if (v === 'teaandroses') showStage(4);
+    else wrong(3, 'Hint: three words. Tea, and, roses.');
+  });
+  gate.querySelector('[data-form="4"]').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const v = e.target.querySelector('.gate-input').value.trim().slice(0, 24);
+    if (!v) return;
+    selfName = v;
+    localStorage.setItem(LS_USERNAME, v);
+    selfId = 'self-' + v.toLowerCase().replace(/\s+/g, '-');
+    localStorage.setItem(LS_SELF, selfId);
+    unlockApp();
+  });
+
+  /* ============================================================
+     DATE HELPERS
+     ============================================================ */
+  function nextId() { return 'msg-' + (++msgCounter) + '-' + Date.now(); }
+
+  /* ============================================================
+     AVATAR RENDERING
+     ============================================================ */
+  function avatarEl(member) {
+    const av = el('div', 'avatar');
+    const m = member.avatar || { type: 'initials' };
+    if (m.type === 'pravatar') {
+      av.classList.add('img-avatar');
+      const img = document.createElement('img');
+      img.src = `https://i.pravatar.cc/150?u=${encodeURIComponent(m.seed || member.name)}`;
+      img.alt = ''; img.loading = 'lazy';
+      av.appendChild(img);
+      av.style.background = colorFor(member.name) + '22';
+    } else if (m.type === 'picsum') {
+      av.classList.add('img-avatar');
+      const img = document.createElement('img');
+      img.src = `https://picsum.photos/id/${m.id || 10}/150/150`;
+      img.alt = ''; img.loading = 'lazy';
+      av.appendChild(img);
+      av.style.background = colorFor(member.name) + '22';
+    } else if (m.type === 'dicebear') {
+      av.classList.add('img-avatar');
+      const img = document.createElement('img');
+      img.src = `https://api.dicebear.com/9.x/${m.style}/svg?seed=${encodeURIComponent(m.seed || member.name)}`;
+      img.alt = ''; img.loading = 'lazy';
+      av.appendChild(img);
+      av.style.background = colorFor(member.name) + '22';
+    } else if (m.type === 'emoji') {
+      av.classList.add('emoji-avatar');
+      av.textContent = m.emoji;
+      const c = colorFor(member.name);
+      av.style.background = `linear-gradient(135deg, ${c}55, ${c}dd)`;
+    } else {
+      av.textContent = initials(member.name);
+      const c = colorFor(member.name);
+      av.style.background = `linear-gradient(135deg, ${c}, ${c}cc)`;
+    }
+    return av;
+  }
+  function avatarHTMLForToast(member) {
+    const m = member.avatar || { type: 'initials' };
+    if (m.type === 'pravatar') return `<img src="https://i.pravatar.cc/80?u=${encodeURIComponent(m.seed || member.name)}" alt="">`;
+    if (m.type === 'picsum') return `<img src="https://picsum.photos/id/${m.id || 10}/80/80" alt="">`;
+    if (m.type === 'dicebear') return `<img src="https://api.dicebear.com/9.x/${m.style}/svg?seed=${encodeURIComponent(m.seed || member.name)}" alt="">`;
+    if (m.type === 'emoji') return `<span style="font-size:13px">${m.emoji}</span>`;
+    return initials(member.name);
+  }
+
+  /* ============================================================
+     RENDER
+     ============================================================ */
+  function renderDate(text) { return el('div', 'date-sep', text); }
+  function renderSystem(kind, text) {
+    const n = el('div', 'sys ' + kind);
+    n.innerHTML = kind === 'join' ? ICON.plus : ICON.minus;
+    n.appendChild(document.createTextNode(text));
+    return n;
+  }
+  function renderQuote(reply) {
+    const q = el('div', 'quote');
+    if (reply.id) q.dataset.msgId = reply.id;
+    const body = el('div', 'q-body');
+    body.appendChild(el('span', 'q-name', reply.name));
+    body.appendChild(el('span', 'q-text', reply.text));
+    q.appendChild(body);
+    return q;
+  }
+  function renderMessage(m) {
+    const row = el('div', 'row ' + (m.side === 'out' ? 'out' : 'in'));
+    if (m.side === 'in') {
+      const bot = BOT_BY_NAME[m.from];
+      const member = bot || { name: m.from, avatar: m.avatar };
+      row.appendChild(avatarEl(member));
+    }
+    const wrap = el('div', 'msg-wrap');
+    const bubble = el('div', 'bubble');
+    bubble.dataset.id = m.id;
+    bubble.dataset.name = m.from;
+    bubble.dataset.text = m.text;
+    if (m.reply) bubble.appendChild(renderQuote(m.reply));
+    if (m.side === 'in') {
+      const who = el('span', 'who');
+      const nameSpan = el('span', null, m.from);
+      nameSpan.style.color = colorFor(m.from);
+      who.appendChild(nameSpan);
+      if (m.role === 'mod') who.appendChild(el('span', 'role-badge', '🛡️'));
+      else if (m.role === 'admin') who.appendChild(el('span', 'role-badge', '👑'));
+      const bot = BOT_BY_NAME[m.from];
+      if (bot && bot.flag) who.appendChild(el('span', 'flag', bot.flag));
+      bubble.appendChild(who);
+    }
+    bubble.appendChild(el('span', 'txt', m.text));
+    bubble.appendChild(el('span', 'time', m.time));
+    wrap.appendChild(bubble);
+    const rxs = renderReactions(m);
+    if (rxs) wrap.appendChild(rxs);
+    row.appendChild(wrap);
+    return row;
+  }
+  function renderReactions(m) {
+    if (!m.reactions) return null;
+    const entries = Object.entries(m.reactions).filter(([_, u]) => u.length > 0);
+    if (entries.length === 0) return null;
+    const wrap = el('div', 'reactions');
+    entries.forEach(([emoji, users]) => {
+      const chip = el('button', 'reaction-chip');
+      chip.type = 'button';
+      if (users.includes(selfId)) chip.classList.add('mine');
+      chip.innerHTML = `<span>${emoji}</span><span class="count">${users.length}</span>`;
+      chip.addEventListener('click', (e) => { e.stopPropagation(); toggleReaction(m.id, emoji, selfId); });
+      wrap.appendChild(chip);
+    });
+    return wrap;
+  }
+  function nodeFor(m) {
+    if (m.type === 'date') return renderDate(m.text);
+    if (m.type === 'sys') return renderSystem(m.kind, m.text);
+    return renderMessage(m);
+  }
+
+  /* ============================================================
+     APPEND + PERSIST
+     ============================================================ */
+  function appendMessage(m, { force = false, incoming = false, skipAnimation = false } = {}) {
+    if (!m.id) m.id = nextId();
+    if (!m.timestamp) m.timestamp = Date.now();
+    if (!m.time) m.time = clock(m.timestamp);
+
+    // Date separator if needed
+    const lastMsg = allMessages[allMessages.length - 1];
+    if (lastMsg && lastMsg.timestamp) {
+      if (dateKey(lastMsg.timestamp) !== dateKey(m.timestamp)) {
+        const label = dateLabel(m.timestamp);
+        const sep = renderDate(label);
+        if (skipAnimation) sep.style.animation = 'none';
+        chatInner.appendChild(sep);
+        allMessages.push({ type: 'date', text: label, timestamp: m.timestamp });
+      }
+    } else if (!lastMsg) {
+      const label = dateLabel(m.timestamp);
+      const sep = renderDate(label);
+      if (skipAnimation) sep.style.animation = 'none';
+      chatInner.appendChild(sep);
+      allMessages.push({ type: 'date', text: label, timestamp: m.timestamp });
+    }
+
+    allMessages.push(m);
+    if (allMessages.filter(x => x.type !== 'date').length > MAX_SAVED + 50) {
+      // trim oldest
+      const trimmed = allMessages.slice(-MAX_SAVED - 50);
+      allMessages = trimmed;
+    }
+    const node = nodeFor(m);
+    if (skipAnimation) node.style.animation = 'none';
+    const stick = force || isNearBottom();
+    chatInner.appendChild(node);
+    saveMessages();
+
+    if (stick) {
+      scrollToBottom(!skipAnimation);
+      if (unread) setUnread(0);
+      cancelAutoSnap();
+    } else if (incoming) {
+      setUnread(unread + 1);
+      startAutoSnap();
+    }
+  }
+
+  function toggleReaction(msgId, emoji, userId) {
+    const msg = allMessages.find(m => m.id === msgId);
+    if (!msg) return;
+    if (!msg.reactions) msg.reactions = {};
+    if (!msg.reactions[emoji]) msg.reactions[emoji] = [];
+    const idx = msg.reactions[emoji].indexOf(userId);
+    if (idx >= 0) { msg.reactions[emoji].splice(idx, 1); if (msg.reactions[emoji].length === 0) delete msg.reactions[emoji]; }
+    else msg.reactions[emoji].push(userId);
+    saveMessages();
+    const bubble = chatInner.querySelector(`.bubble[data-id="${msgId}"]`);
+    if (bubble) {
+      const wrap = bubble.parentElement;
+      const old = wrap.querySelector('.reactions');
+      if (old) old.remove();
+      const fresh = renderReactions(msg);
+      if (fresh) wrap.appendChild(fresh);
+    }
+  }
+
+  function popCount(node) { node.classList.remove('count-pop'); void node.offsetWidth; node.classList.add('count-pop'); }
+  function updateCounts() {
+    memberCount.textContent = `${memberTotal} members`;
+    onlineCount.textContent = `${onlineTotal} online`;
+  }
+  function bumpOnline(delta) {
+    onlineTotal = Math.max(50, Math.min(220, onlineTotal + delta));
+    onlineCount.textContent = `${onlineTotal} online`;
+    popCount(onlineCount);
+  }
+
+  /* ============================================================
+     SCROLL
+     ============================================================ */
+  const NEAR_THRESHOLD = 100;
+  const isNearBottom = (t = NEAR_THRESHOLD) => chat.scrollHeight - chat.scrollTop - chat.clientHeight < t;
+  const scrollToBottom = (smooth = true) => chat.scrollTo({ top: chat.scrollHeight, behavior: smooth ? 'smooth' : 'auto' });
+
+  function setUnread(n) {
+    unread = n;
+    if (n > 0) { unreadCount.textContent = n > 99 ? '99+' : String(n); unreadPill.classList.add('show'); }
+    else { unreadPill.classList.remove('show'); stopPillProgress(); }
+  }
+  function startAutoSnap() {
+    if (Date.now() < clickLockUntil) return;
+    autoSnapDeadline = Date.now() + 5000;
+    if (autoSnapTimer) clearTimeout(autoSnapTimer);
+    animatePillProgress();
+    autoSnapTimer = setTimeout(() => {
+      autoSnapTimer = null;
+      if (scrolledUp && !isNearBottom()) { scrollToBottom(true); setUnread(0); cancelAutoSnap(); }
+    }, 5000);
+  }
+  function cancelAutoSnap() { if (autoSnapTimer) { clearTimeout(autoSnapTimer); autoSnapTimer = null; } stopPillProgress(); }
+  function animatePillProgress() {
+    if (!pillProgress) return;
+    const tick = () => {
+      const remaining = autoSnapDeadline - Date.now();
+      if (remaining <= 0) { pillProgress.style.width = '100%'; return; }
+      pillProgress.style.width = (100 - (remaining / 5000) * 100) + '%';
+      autoSnapRAF = requestAnimationFrame(tick);
+    };
+    tick();
+  }
+  function stopPillProgress() { if (autoSnapRAF) cancelAnimationFrame(autoSnapRAF); if (pillProgress) pillProgress.style.width = '0%'; }
+  function userEngaged() { clickLockUntil = Date.now() + 12000; cancelAutoSnap(); }
+
+  /* ============================================================
+     TYPING
+     ============================================================ */
+  function renderTyping() {
+    if (typers.size === 0) { headerMeta.classList.remove('typing'); app.classList.remove('is-typing'); typingText.textContent = ''; return; }
+    const names = [...typers.values()].map(t => t.name);
+    let label;
+    if (names.length === 1) label = `${names[0]} is typing`;
+    else if (names.length === 2) label = `${names[0]} and ${names[1]} are typing`;
+    else label = `${names[0]} and ${names.length - 1} others are typing`;
+    typingText.textContent = label;
+    headerMeta.classList.add('typing');
+    app.classList.add('is-typing');
+  }
+  function setTyping(id, name) {
+    if (id === selfId) return;
+    const prev = typers.get(id);
+    if (prev) clearTimeout(prev.timer);
+    const timer = setTimeout(() => { typers.delete(id); renderTyping(); }, TYPING_TTL);
+    typers.set(id, { name, timer });
+    renderTyping();
+  }
+  function stopTyping(id) { const t = typers.get(id); if (!t) return; clearTimeout(t.timer); typers.delete(id); renderTyping(); }
+
+  /* ============================================================
+     JOIN / LEAVE
+     ============================================================ */
+  function scheduleFlush(kind) {
+    if (kind === 'join' && joinFlushTimer) return;
+    if (kind === 'leave' && leaveFlushTimer) return;
+    const timer = setTimeout(() => {
+      if (kind === 'join') { joinFlushTimer = null; flushJoins(); }
+      else { leaveFlushTimer = null; flushLeaves(); }
+    }, 1400);
+    if (kind === 'join') joinFlushTimer = timer; else leaveFlushTimer = timer;
+  }
+  function queueJoin(name) { joinQueue.push(name); scheduleFlush('join'); bumpOnline(rand(1, 3) | 0); }
+  function queueLeave(name) { leaveQueue.push(name); scheduleFlush('leave'); bumpOnline(-(rand(1, 2) | 0)); }
+  function flushJoins() {
+    if (!joinQueue.length) return;
+    const names = joinQueue.slice(); joinQueue = [];
+    let html, text;
+    if (names.length === 1) { html = `<b>${names[0]}</b> joined`; text = `${names[0]} joined`; }
+    else if (names.length === 2) { html = `<b>${names[0]}</b> and <b>${names[1]}</b> joined`; text = `${names[0]} and ${names[1]} joined`; }
+    else if (names.length === 3) { html = `<b>${names[0]}</b>, <b>${names[1]}</b> and <b>1 other</b> joined`; text = `${names[0]}, ${names[1]} and 1 other joined`; }
+    else { html = `<b>${names[0]}</b>, <b>${names[1]}</b> and <b>${names.length - 2} others</b> joined`; text = `${names[0]}, ${names[1]} and ${names.length - 2} others joined`; }
+    showToast({ html, kind: 'join', avatarName: names[names.length - 1] });
+    appendMessage({ type: 'sys', kind: 'join', text, timestamp: Date.now() }, { incoming: true });
+  }
+  function flushLeaves() {
+    if (!leaveQueue.length) return;
+    const names = leaveQueue.slice(); leaveQueue = [];
+    let html, text;
+    if (names.length === 1) { html = `<b>${names[0]}</b> left`; text = `${names[0]} left`; }
+    else { html = `<b>${names[0]}</b>, <b>${names[1]}</b> and <b>${names.length - 2} others</b> left`; text = `${names[0]}, ${names[1]} and ${names.length - 2} others left`; }
+    showToast({ html, kind: 'leave', avatarName: names[names.length - 1] });
+    appendMessage({ type: 'sys', kind: 'leave', text, timestamp: Date.now() }, { incoming: true });
+  }
+  function showToast({ html, kind = 'join', avatarName }) {
+    const t = el('div', 'join-toast' + (kind === 'leave' ? ' leave' : ''));
+    const av = el('span', 'toast-av');
+    const bot = BOT_BY_NAME[avatarName];
+    const member = bot || { name: avatarName, avatar: { type: 'initials' } };
+    av.innerHTML = avatarHTMLForToast(member);
+    const txt = el('span', 'toast-text');
+    txt.innerHTML = html;
+    const badge = el('span', 'toast-badge', kind === 'join' ? 'new' : 'gone');
+    t.append(av, txt, badge);
+    toastLayer.appendChild(t);
+    while (toastLayer.children.length > 3) toastLayer.firstElementChild.remove();
+    const dismiss = () => { t.classList.add('out'); t.addEventListener('animationend', () => t.remove(), { once: true }); };
+    const timer = setTimeout(dismiss, 3600);
+    t.addEventListener('click', () => { clearTimeout(timer); dismiss(); });
+  }
+
+  /* ============================================================
+     THREAD PLAYER
+     ============================================================ */
+  let lastThreadId = null;
+  function wait(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+  function pickNextThread() {
+    const available = THREADS.filter(t => t.id !== lastThreadId);
+    const hour = new Date().getHours();
+    const active = hour >= 7 && hour <= 23;
+    const weighted = available.map(t => ({
+      thread: t,
+      weight: (t.energy === 'high' ? 3 : t.energy === 'medium' ? 2 : 1) * (active || t.energy !== 'high' ? 1 : 0.3)
+    }));
+    const total = weighted.reduce((a, b) => a + b.weight, 0);
+    let r = Math.random() * total;
+    for (const w of weighted) { r -= w.weight; if (r <= 0) return w.thread; }
+    return available[0];
+  }
+
+  async function playThread(thread) {
+    lastThreadId = thread.id;
+    const ids = [];
+    for (let i = 0; i < thread.msgs.length; i++) {
+      const m = thread.msgs[i];
+      const persona = BOT_BY_NAME[m.from];
+      if (!persona) continue;
+      const short = m.text.length < 12;
+      const typeTime = short ? rand(600, 1400) : rand(1400, 3200);
+      if (!short) setTyping(persona.id, persona.name);
+      await wait(typeTime);
+      if (!short) stopTyping(persona.id);
+
+      const msg = {
+        type: 'msg', side: 'in',
+        from: persona.name, role: persona.role,
+        text: m.text, time: clock(),
+        reactions: {}, timestamp: Date.now()
+      };
+      if (m.replyTo != null && ids[m.replyTo]) {
+        const tb = chatInner.querySelector(`.bubble[data-id="${ids[m.replyTo]}"]`);
+        if (tb) msg.reply = { id: tb.dataset.id, name: tb.dataset.name, text: tb.dataset.text };
+      }
+      appendMessage(msg, { incoming: true });
+      ids[i] = msg.id;
+
+      if (m.react && Math.random() < 0.6) {
+        setTimeout(() => {
+          const reactor = pick(BOTS.filter(b => b.name !== m.from));
+          if (reactor) toggleReaction(msg.id, m.react, reactor.id);
+        }, rand(800, 2200));
+      }
+      if (i < thread.msgs.length - 1) await wait(rand(1800, 4500));
+    }
+  }
+
+  /* ============================================================
+     AMBIENT — one-off activity between threads
+     ============================================================ */
+  function ambientActivity() {
+    const roll = Math.random();
+    if (roll < 0.35) {
+      // reaction
+      const bubbles = [...chatInner.querySelectorAll('.row .bubble')].slice(-8);
+      if (!bubbles.length) return;
+      const target = pick(bubbles);
+      const reactor = pick(BOTS);
+      toggleReaction(target.dataset.id, pick(['😂','💯','❤️','🔥','👀']), reactor.id);
+    } else if (roll < 0.7) {
+      // lone message from a chatter
+      const bot = pick(BOTS.filter(b => ['Deji','Tunde Bakare','Yemi07','Aaliyah Jackson','Jasmine Carter','Scarlett "Scar" Mitchell'].includes(b.name)));
+      if (!bot) return;
+      setTyping(bot.id, bot.name);
+      setTimeout(() => {
+        stopTyping(bot.id);
+        appendMessage({
+          type: 'msg', side: 'in', from: bot.name, role: bot.role,
+          text: pick(GENERIC_LINES), time: clock(), reactions: {}, timestamp: Date.now()
+        }, { incoming: true });
+      }, rand(1400, 2800));
+    } else {
+      // join/leave from a random non-voice member
+      const bot = pick(BOTS);
+      if (bot) {
+        if (Math.random() < 0.6) queueJoin(bot.name);
+        else queueLeave(bot.name);
+      }
+    }
+  }
+
+  /* ============================================================
+     REACTIVE TO USER
+     ============================================================ */
+  function reactToUserMessage(userText) {
+    if (Math.random() < 0.30) return; // 30% no reply
+    const topics = detectTopics(userText);
+    const topic = topics[0] || 'general';
+    const config = TOPIC_RESPONDERS[topic];
+    const namePool = config.priority;
+    const responderName = namePool[Math.floor(Math.random() * Math.min(3, namePool.length))];
+    const responder = BOT_BY_NAME[responderName];
+    if (!responder) return;
+    const style = RESPONSE_STYLES[config.style] || RESPONSE_STYLES.acknowledge;
+    const response = style[Math.floor(Math.random() * style.length)];
+
+    const typingTime = rand(1200, 3200);
+    setTimeout(() => {
+      setTyping(responder.id, responder.name);
+      setTimeout(() => {
+        stopTyping(responder.id);
+        const msg = {
+          type: 'msg', side: 'in', from: responder.name, role: responder.role,
+          text: response.text, time: clock(), reactions: {}, timestamp: Date.now()
+        };
+        if (Math.random() < 0.4) {
+          msg.reply = { name: selfName, text: userText.slice(0, 60) };
+        }
+        appendMessage(msg, { incoming: true });
+
+        if (Math.random() < 0.45) {
+          setTimeout(() => {
+            const reactor = pick(BOTS.filter(b => b.name !== responder.name));
+            const emoji = response.react || pick(['😂','💯','❤️','🔥']);
+            if (reactor) toggleReaction(msg.id, emoji, reactor.id);
+          }, rand(1200, 3000));
+        }
+
+        if (Math.random() < 0.25) {
+          setTimeout(() => {
+            const secondName = pick(namePool.filter(n => n !== responderName));
+            const second = BOT_BY_NAME[secondName];
+            if (!second) return;
+            const secondResp = pick(RESPONSE_STYLES[config.style] || RESPONSE_STYLES.acknowledge);
+            setTyping(second.id, second.name);
+            setTimeout(() => {
+              stopTyping(second.id);
+              appendMessage({
+                type: 'msg', side: 'in', from: second.name, role: second.role,
+                text: secondResp.text, time: clock(), reactions: {}, timestamp: Date.now()
+              }, { incoming: true });
+            }, rand(1400, 2600));
+          }, rand(4000, 8000));
+        }
+      }, typingTime);
+    }, rand(800, 2200));
+  }
+
+  /* ============================================================
+     REPLY / REACTIONS UI
+     ============================================================ */
+  function setReplyFromBubble(bubble) {
+    replyTo = { id: bubble.dataset.id, name: bubble.dataset.name, text: bubble.dataset.text };
+    replyName.textContent = replyTo.name;
+    replyText.textContent = replyTo.text;
+    replyBar.classList.add('show');
+    if (window.matchMedia('(min-width: 720px)').matches) input.focus();
+  }
+  function clearReply() { replyTo = null; replyBar.classList.remove('show'); }
+
+  REACTION_EMOJIS.forEach(emoji => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = emoji;
+    b.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const id = reactionPicker.dataset.msgId;
+      if (id) toggleReaction(id, emoji, selfId);
+      closeReactionPicker();
+    });
+    reactionPicker.appendChild(b);
+  });
+  function openReactionPicker(bubble) {
+    const rect = bubble.getBoundingClientRect();
+    const ph = 48, pw = REACTION_EMOJIS.length * 38 + 12;
+    const top = (rect.top > ph + 20) ? (rect.top - ph - 8) : (rect.bottom + 8);
+    let left = rect.left + rect.width / 2 - pw / 2;
+    left = Math.max(10, Math.min(left, window.innerWidth - pw - 10));
+    reactionPicker.style.top = top + 'px';
+    reactionPicker.style.left = left + 'px';
+    reactionPicker.dataset.msgId = bubble.dataset.id;
+    reactionPicker.classList.add('show');
+  }
+  function closeReactionPicker() { reactionPicker.classList.remove('show'); }
+  document.addEventListener('pointerdown', (e) => { if (!reactionPicker.contains(e.target)) closeReactionPicker(); }, true);
+
+  /* ============================================================
+     SEED
+     ============================================================ */
+  function buildSeedMessages() {
+    const now = Date.now();
+    const d = (offsetDays, hour, min) => {
+      const x = new Date(now - offsetDays * 86400000);
+      x.setHours(hour, min, 0, 0);
+      return x.getTime();
+    };
+
+    return [
+      { type:'sys', kind:'join', text:`${selfName} joined the group`, timestamp:d(4, 7, 55) },
+      { type:'msg', side:'in', from:'Chinedu Okafor', role:'mod', text:'Good morning family. Hope una slept well.', timestamp:d(4, 8, 12) },
+      { type:'msg', side:'in', from:'Tunde Bakare', text:'Morning Oga. Sleep no gree me o, this heat is something else 🥵', timestamp:d(4, 8, 18), reactions:{'😂':['marcus','deji']} },
+      { type:'msg', side:'in', from:'Jasmine Carter', text:'morning!! ☀️ the heat is everywhere I swear', timestamp:d(4, 8, 22) },
+      { type:'msg', side:'in', from:'Funke Adeyemi', text:'Tunde you\'re always complaining 😂', timestamp:d(4, 8, 33) },
+      { type:'msg', side:'in', from:'Emeka Obi', text:'Morning all. Anyone else feel like this week is going to be long?', timestamp:d(4, 8, 42) },
+      { type:'msg', side:'in', from:'Big Mike', text:'bro it\'s only Monday and I\'m already tired 💀', timestamp:d(4, 8, 47), reactions:{'💯':['aaliyah','yemi']} },
+      { type:'msg', side:'in', from:'Sophie Laurent', text:'sending good vibes from Montreal ❄️', timestamp:d(4, 8, 53) },
+      { type:'msg', side:'in', from:'Ngozi Eze', text:'Morning! Has anyone tried that new spot on the Island?', timestamp:d(4, 9, 15) },
+      { type:'msg', side:'in', from:'Yemi07', text:'Ngozi which one?? drop the location 👀', timestamp:d(4, 9, 18) },
+      { type:'msg', side:'in', from:'Ngozi Eze', text:'The one near the roundabout. Good amala.', timestamp:d(4, 9, 20) },
+      { type:'msg', side:'in', from:'Aaliyah Jackson', text:'if it\'s not spicy I\'m not going', timestamp:d(4, 9, 23) },
+
+      { type:'msg', side:'in', from:'Tunde Bakare', text:'Good morning my people ☀️', timestamp:d(3, 7, 58) },
+      { type:'msg', side:'in', from:'Funke Adeyemi', text:'Tunde you\'re early today, wetin happen 😂', timestamp:d(3, 8, 4) },
+      { type:'msg', side:'in', from:'Deji', text:'Rules rules rules. Which one did I break this time 😭', timestamp:d(3, 8, 30) },
+      { type:'msg', side:'in', from:'Adaeze Nwosu', role:'mod', text:'You know wetin you do 😂', timestamp:d(3, 8, 32), reactions:{'😂':['deji','tunde','yemi']} },
+      { type:'msg', side:'in', from:'Big Mike', text:'anyone got a good jollof recipe? I\'m trying to get better', timestamp:d(3, 9, 15) },
+      { type:'msg', side:'in', from:'Tunde Bakare', text:'This is where the war starts 💀', timestamp:d(3, 9, 18), reactions:{'😂':['yemi','aaliyah','deji']} },
+      { type:'msg', side:'in', from:'Funke Adeyemi', text:'Nigerian jollof is superior. No debate.', timestamp:d(3, 9, 22) },
+      { type:'msg', side:'in', from:'Sophie Laurent', text:'what about ghanaian jollof though? 👀', timestamp:d(3, 9, 38) },
+      { type:'msg', side:'in', from:'Chris Osei', text:'I said what I said. Ghana jollof is elite.', timestamp:d(3, 9, 41) },
+
+      { type:'msg', side:'in', from:'Jasmine Carter', text:'we just hit 400+ omg 🎉', timestamp:d(2, 9, 3), reactions:{'🎪':['funke','bigmike','aaliyah']} },
+      { type:'msg', side:'in', from:'Tunde Bakare', text:'Ayyy 437 members, we dey move 🚀', timestamp:d(2, 9, 11), reactions:{'🔥':['marcus','yemi','sophie','emeka']} },
+      { type:'msg', side:'in', from:'Olumide "BigMide" Adebayo', text:'Just landed from Dubai. Lagos weather is unmatched 🛩️', timestamp:d(2, 10, 5), reactions:{'🔥':['deji','yemi','tunde']} },
+      { type:'msg', side:'in', from:'Deji', text:'BigMide welcome back o. Bring something for us now 😂', timestamp:d(2, 10, 12) },
+      { type:'msg', side:'in', from:'Kelechi "Kels" Umeh', text:'Quiet money > loud money. Always.', timestamp:d(2, 10, 22), reactions:{'💯':['emeka','folake']} },
+      { type:'msg', side:'in', from:'Dr. Folake Ogundipe', text:'Just finished a 12-hour shift. Lagos hospitals are no joke.', timestamp:d(2, 11, 8), reactions:{'❤️':['adaeze','funke','jasmine']} },
+      { type:'msg', side:'in', from:'Aisha Mohammed', text:'Just got back from court. Long day.', timestamp:d(2, 11, 20) },
+      { type:'msg', side:'in', from:'Scarlett "Scar" Mitchell', text:'morning from Melbourne! just got back from the beach 🏖️', timestamp:d(2, 11, 28), reactions:{'🎪':['joel']} },
+
+      { type:'msg', side:'in', from:'Liam Tremblay', text:'morning from Vancouver. We\'re getting snow today ❄️', timestamp:d(1, 8, 22) },
+      { type:'msg', side:'in', from:'Marcus Williams', role:'mod', text:'meanwhile it\'s 85 here in Atlanta, make it make sense', timestamp:d(1, 8, 32) },
+      { type:'msg', side:'in', from:'Thandiwe Nkosi', text:'hello from Jo\'burg! 🇿🇦 just catching up on everything', timestamp:d(1, 8, 51) },
+      { type:'msg', side:'in', from:'Chris Osei', text:'evening from London. Just got off the tube.', timestamp:d(1, 9, 2) },
+      { type:'msg', side:'in', from:'Joel "Joely" Pemberton', text:'surf\'s up down here 🌊 catching some waves later today', timestamp:d(1, 9, 25) }
+    ];
+  }
+
+  /* ============================================================
+     CATCH-UP — generate a couple of missed messages if away > 1hr
+     ============================================================ */
+  function catchUpMissed() {
+    const msgs = allMessages.filter(m => m.type !== 'date' && m.timestamp);
+    if (!msgs.length) return;
+    const lastTs = msgs[msgs.length - 1].timestamp;
+    const gap = Date.now() - lastTs;
+    if (gap < 3600000) return; // < 1hr
+    const count = Math.min(3, Math.max(1, Math.floor(gap / 3600000)));
+    for (let i = 0; i < count; i++) {
+      const bot = pick(BOTS);
+      const ts = lastTs + Math.floor((i + 1) * (gap / (count + 1)));
+      setTimeout(() => {
+        appendMessage({
+          type: 'msg', side: 'in', from: bot.name, role: bot.role,
+          text: pick(GENERIC_LINES), time: clock(ts), reactions: {}, timestamp: ts
+        }, { incoming: true });
+      }, 500 + i * 800);
+    }
+  }
+
+  /* ============================================================
+     INIT
+     ============================================================ */
+  let initialized = false;
+
+  function initApp() {
+    if (initialized) return;
+    initialized = true;
+    cacheEls();
+
+    // Load persisted name
+    selfName = localStorage.getItem(LS_USERNAME) || 'You';
+    selfId = localStorage.getItem(LS_SELF) || ('self-' + Math.random().toString(36).slice(2, 8));
+    localStorage.setItem(LS_SELF, selfId);
+
+    const syncHeader = () => app.style.setProperty('--header-h', headerEl.offsetHeight + 'px');
+    new ResizeObserver(syncHeader).observe(headerEl);
+    syncHeader();
+
+    // Restore counts
+    const counts = loadCounts();
+    if (counts) { memberTotal = counts.memberTotal; onlineTotal = counts.onlineTotal; }
+    updateCounts();
+
+    // Load messages
+    const saved = loadSavedMessages();
+    if (saved.length > 0) {
+      // Restore from storage
+      let lastDateKey = null;
+      saved.forEach(m => {
+        if (!m.timestamp) m.timestamp = Date.now();
+        const dk = dateKey(m.timestamp);
+        if (dk !== lastDateKey) {
+          const label = dateLabel(m.timestamp);
+          const sep = renderDate(label);
+          sep.style.animation = 'none';
+          chatInner.appendChild(sep);
+          allMessages.push({ type: 'date', text: label, timestamp: m.timestamp });
+          lastDateKey = dk;
+        }
+        allMessages.push(m);
+        const node = nodeFor(m);
+        node.style.animation = 'none';
+        chatInner.appendChild(node);
+      });
+      chat.scrollTop = chat.scrollHeight;
+      setTimeout(catchUpMissed, 1500);
+    } else {
+      // First time - seed
+      const seeds = buildSeedMessages();
+      let lastDateKey = null;
+      seeds.forEach(m => {
+        const dk = dateKey(m.timestamp);
+        if (dk !== lastDateKey) {
+          const label = dateLabel(m.timestamp);
+          const sep = renderDate(label);
+          sep.style.animation = 'none';
+          chatInner.appendChild(sep);
+          allMessages.push({ type: 'date', text: label, timestamp: m.timestamp });
+          lastDateKey = dk;
+        }
+        if (m.type === 'msg' && !m.time) m.time = clock(m.timestamp);
+        allMessages.push(m);
+        const node = nodeFor(m);
+        node.style.animation = 'none';
+        chatInner.appendChild(node);
+      });
+      chat.scrollTop = chat.scrollHeight;
+      saveMessages();
+      saveCounts();
+    }
+
+    // Scroll listener
+    let ticking = false;
+    chat.addEventListener('scroll', () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        scrolledUp = !isNearBottom(80);
+        if (!scrolledUp) { setUnread(0); cancelAutoSnap(); }
+        ticking = false;
+      });
+    }, { passive: true });
+
+    unreadPill.addEventListener('click', () => { setUnread(0); cancelAutoSnap(); scrollToBottom(true); });
+    replyClose.addEventListener('click', (e) => { e.stopPropagation(); clearReply(); });
+
+    // Bubble interactions
+    let lpTimer = null, lpTriggered = false, lpX = 0, lpY = 0;
+    chatInner.addEventListener('pointerdown', (e) => {
+      const b = e.target.closest('.bubble');
+      if (!b) return;
+      lpX = e.clientX; lpY = e.clientY; lpTriggered = false;
+      lpTimer = setTimeout(() => { lpTriggered = true; openReactionPicker(b); userEngaged(); }, 450);
+    });
+    document.addEventListener('pointermove', (e) => {
+      if (!lpTimer) return;
+      if (Math.abs(e.clientX - lpX) > 8 || Math.abs(e.clientY - lpY) > 8) { clearTimeout(lpTimer); lpTimer = null; }
+    });
+    document.addEventListener('pointerup', () => { if (lpTimer) { clearTimeout(lpTimer); lpTimer = null; } });
+    document.addEventListener('pointercancel', () => { if (lpTimer) { clearTimeout(lpTimer); lpTimer = null; } });
+
+    chatInner.addEventListener('click', (e) => {
+      if (lpTriggered) { lpTriggered = false; return; }
+      const q = e.target.closest('.quote');
+      if (q && q.dataset.msgId) {
+        const target = chatInner.querySelector(`.bubble[data-id="${q.dataset.msgId}"]`);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          target.classList.add('flash-highlight');
+          setTimeout(() => target.classList.remove('flash-highlight'), 1200);
+        }
+        e.stopPropagation(); return;
+      }
+      const b = e.target.closest('.bubble');
+      if (b) { userEngaged(); setReplyFromBubble(b); }
+    });
+
+    // Composer
+    const refresh = () => { sendBtn.disabled = input.value.trim().length === 0; };
+    input.addEventListener('input', refresh);
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const text = input.value.trim();
+      if (!text) return;
+      appendMessage({
+        id: nextId(), type: 'msg', side: 'out', from: selfName, role: 'admin',
+        text, time: clock(), reply: replyTo ? { ...replyTo } : null,
+        reactions: {}, timestamp: Date.now()
+      }, { force: true });
+      input.value = ''; refresh(); clearReply(); input.focus();
+      reactToUserMessage(text);
+    });
+
+    // Menu
+    const closeMenu = () => { menu.classList.remove('show'); menuBtn.setAttribute('aria-expanded', 'false'); };
+    menuBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = menu.classList.toggle('show');
+      menuBtn.setAttribute('aria-expanded', String(open));
+    });
+    document.addEventListener('click', (e) => {
+      if (!menu.contains(e.target) && e.target !== menuBtn) closeMenu();
+    });
+    menu.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-action]');
+      if (!btn) return;
+      closeMenu();
+      const a = btn.dataset.action;
+      if (a === 'clear-chat') {
+        if (confirm('Clear all chat history? This cannot be undone.')) {
+          localStorage.removeItem(LS_MESSAGES);
+          allMessages = [];
+          chatInner.innerHTML = '';
+          chat.scrollTop = 0;
+        }
+      } else if (a === 'reset') {
+        if (confirm('Burn the ticket? You will have to solve the puzzle again.')) {
+          localStorage.removeItem(LS_UNLOCKED);
+          localStorage.removeItem(LS_MESSAGES);
+          localStorage.removeItem(LS_COUNTS);
+          localStorage.removeItem(LS_USERNAME);
+          localStorage.removeItem(LS_SELF);
+          location.reload();
+        }
+      } else if (a === 'settings') {
+        alert('Group settings — coming soon.');
+      }
+    });
+    backBtn.addEventListener('click', () => { if (history.length > 1) history.back(); });
+
+    // Start simulation
+    runLoop();
+    scheduleMemberDrift();
+    scheduleOnlineDrift();
+  }
+
+  /* ============================================================
+     SIMULATION LOOP
+     ============================================================ */
+  async function runLoop() {
+    while (true) {
+      const hour = new Date().getHours();
+      const active = hour >= 7 && hour <= 23;
+      const gap = active ? rand(50000, 180000) : rand(120000, 360000);
+      await wait(gap);
+      if (Math.random() < 0.35) {
+        ambientActivity();
+        await wait(rand(8000, 20000));
+      }
+      const thread = pickNextThread();
+      if (thread) await playThread(thread);
+    }
+  }
+
+  /* ============================================================
+     COUNTER DRIFT
+     ============================================================ */
+  function scheduleMemberDrift() {
+    const tick = () => {
+      const burst = Math.random() < 0.15;
+      const delta = burst ? (2 + Math.floor(Math.random() * 3)) : 1;
+      memberTotal += delta;
+      memberCount.textContent = `${memberTotal} members`;
+      popCount(memberCount);
+      saveCounts();
+      setTimeout(tick, rand(burst ? 12000 : 45000, burst ? 28000 : 130000));
+    };
+    setTimeout(tick, rand(20000, 50000));
+  }
+  function onlineBaseline() {
+    const h = new Date().getHours();
+    const raw = 143 + 40 * Math.sin(((h - 21) / 24) * Math.PI * 2);
+    return Math.round(raw);
+  }
+  function scheduleOnlineDrift() {
+    const tick = () => {
+      const target = Math.max(60, Math.min(220, onlineBaseline() + rand(-8, 8)));
+      const delta = Math.round((target - onlineTotal) * 0.28 + rand(-2, 2));
+      if (delta !== 0) {
+        onlineTotal = Math.max(40, Math.min(240, onlineTotal + delta));
+        onlineCount.textContent = `${onlineTotal} online`;
+        popCount(onlineCount);
+        saveCounts();
+      }
+      setTimeout(tick, rand(8000, 18000));
+    };
+    tick();
+  }
+
+  /* ============================================================
+     BOOT
+     ============================================================ */
+  if (localStorage.getItem(LS_UNLOCKED) === '1') {
+    gate.hidden = true;
+    app.hidden = false;
+    selfName = localStorage.getItem(LS_USERNAME) || 'You';
+    initApp();
+  } else {
+    showStage(1);
+  }
+})();
+</script>
+</body>
+</html>
